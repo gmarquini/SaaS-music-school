@@ -1,9 +1,10 @@
-import { Router } from "express";
+import { Router } from 'express'
 
-const userRoutes = Router();
+import { UserController } from '@/controllers/userController'
 
-userRoutes.get("/", (req, res) => {
-  res.send("Voce chegou aqui");
-});
+const userRoutes = Router()
+const userController = new UserController()
 
-export { userRoutes };
+userRoutes.post('/', userController.create)
+
+export { userRoutes }
