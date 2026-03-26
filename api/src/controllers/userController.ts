@@ -12,7 +12,11 @@ class UserController {
         .string()
         .trim()
         .min(2, { message: 'O nome precisa ter pelo menos 2 caracteres' }),
-      email: z.email({ message: 'E-mail inválido' }).trim().toLowerCase(),
+      email: z
+        .string()
+        .email({ message: 'E-mail inválido' })
+        .trim()
+        .toLowerCase(),
       password: z
         .string()
         .min(6, { message: 'Senha deve conter pelo menos 6 caracteres.' }),
@@ -24,7 +28,7 @@ class UserController {
     const { name, email, password, role } = bodySchema.parse(req.body)
 
     // valida e-mail único
-    const UserWithSameEmail = await prisma.user.findFirst({ where: { email } })
+    const UserWithSameEmail = await prisma.user.findUnique({ where: { email } })
 
     if (UserWithSameEmail) {
       throw new AppError('Já existe um usuário com esse email.')
@@ -43,7 +47,7 @@ class UserController {
       },
     })
 
-    res.status(201).json('Usuário cadastrado com sucesso!')
+    res.status(201).json({ message: 'Usuário cadastrado com sucesso!' })
   }
 }
 
