@@ -20,9 +20,7 @@ class UserController {
       password: z
         .string()
         .min(6, { message: 'Senha deve conter pelo menos 6 caracteres.' }),
-      role: z
-        .enum([UserRole.student, UserRole.professor, UserRole.manager])
-        .default(UserRole.student),
+      role: z.enum([UserRole.student]).default(UserRole.student),
     })
 
     const { name, email, password, role } = bodySchema.parse(req.body)
@@ -31,7 +29,7 @@ class UserController {
     const UserWithSameEmail = await prisma.user.findUnique({ where: { email } })
 
     if (UserWithSameEmail) {
-      throw new AppError('Já existe um usuário com esse email.')
+      throw new AppError('Já existe um usuário com esse email.', 409)
     }
 
     // criptografa a senha

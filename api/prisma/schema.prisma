@@ -13,7 +13,7 @@ datasource db {
 }
 
 enum UserRole {
-  professor
+  teacher
   manager
   student
 }
@@ -37,7 +37,10 @@ model User {
   password String
 
   role UserRole @default(student)
-  courses Course[]
+
+  createdCourses Course[] @relation("ManagerCourses")
+  teachingCourses Course[] @relation("TeacherCourses")
+  enrolledCourses Course[] @relation("StudentCourses")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -51,8 +54,16 @@ model Course {
   price Float
   instrument Instruments
 
-  userId String @map("user_id")
-  user User @relation(fields: [userId], references: [id])
+// quem criou
+  managerId String
+  manager User @relation("ManagerCourses", fields: [managerId], references: [id])
+
+// professor
+  teacherId String
+  teacher User @relation("TeacherCourses", fields: [teacherId], references: [id])
+
+// alunos (many-to-many)
+  students User[] @relation("StudentCourses")
 
   @@map("courses")
 }
