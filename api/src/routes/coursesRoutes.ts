@@ -6,5 +6,8 @@ const coursesController = new CoursesController()
 
 coursesRoutes.post('/', coursesController.create)
 coursesRoutes.get('/', coursesController.index)
+coursesRoutes.get('/:id', coursesController.show)
+coursesRoutes.patch('/:id', coursesController.update)
+coursesRoutes.delete('/:id', coursesController.remove)
 
 export { coursesRoutes }

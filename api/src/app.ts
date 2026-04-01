@@ -1,5 +1,4 @@
 import express from 'express'
-import { Request, Response, NextFunction } from 'express'
 import cors from 'cors'
 import { routes } from './routes'
 import { errorHandling } from './middlewares/errorHandling'
