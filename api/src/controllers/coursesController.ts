@@ -239,4 +239,119 @@ export class CoursesController {
 
     return res.status(204).send()
   }
+
+  async addStudent(req: Request, res: Response) {
+    const paramsSchema = z.object({
+      courseId: z.string().uuid(),
+      studentId: z.string().uuid(),
+    })
+
+    const { courseId, studentId } = paramsSchema.parse(req.params)
+
+    const { role } = req.user
+
+    // Apenas manager pode adicionar um aluno.
+    if (role !== 'manager') {
+      throw new AppError('Unauthorized.', 403)
+    }
+
+    // Verificar existência do curso.
+    const course = await prisma.course.findUnique({
+      where: { id: courseId },
+      include: {
+        students: true,
+      },
+    })
+
+    if (!course) {
+      throw new AppError('Course not found')
+    }
+
+    // Verificar existência do aluno.
+    const student = await prisma.user.findUnique({
+      where: { id: studentId },
+    })
+
+    if (!student || student.role !== 'student') {
+      throw new AppError('Invalid student')
+    }
+
+    // Evitar duplicidade.
+    const alreadyEnrolled = course.students.some((s) => s.id === studentId)
+
+    if (alreadyEnrolled) {
+      throw new AppError('Student already enrolled')
+    }
+
+    await prisma.course.update({
+      where: { id: courseId },
+      data: {
+        students: {
+          connect: {
+            id: studentId,
+          },
+        },
+      },
+    })
+
+    res.status(201).json({
+      message: `O Aluno ${student.name} foi adicionado ao curso: ${course.name}`,
+    })
+  }
+
+  async removeStudent(req: Request, res: Response) {
+    const paramsSchema = z.object({
+      courseId: z.string().uuid(),
+      studentId: z.string().uuid(),
+    })
+
+    const { courseId, studentId } = paramsSchema.parse(req.params)
+
+    const { role } = req.user
+
+    // Apenas manager pode remover um aluno de um curso.
+    if (role !== 'manager') {
+      throw new AppError('Unauthorized.', 403)
+    }
+
+    // Verificar existência do curso.
+    const course = await prisma.course.findUnique({
+      where: { id: courseId },
+      include: {
+        students: true,
+      },
+    })
+
+    if (!course) {
+      throw new AppError('Course not found')
+    }
+
+    // Verificar existência do aluno.
+    const student = await prisma.user.findUnique({
+      where: { id: studentId },
+    })
+
+    if (!student || student.role !== 'student') {
+      throw new AppError('Invalid student')
+    }
+
+    const isEnrolled = course.students.some((s) => s.id === studentId)
+
+    if (!isEnrolled) {
+      throw new AppError('Student is not enrolled in this course.')
+    }
+
+    await prisma.course.update({
+      where: { id: courseId },
+      data: {
+        students: {
+          disconnect: {
+            id: studentId,
+          },
+        },
+      },
+    })
+
+    res.status(204).send()
+  }
 }

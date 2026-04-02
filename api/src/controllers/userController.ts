@@ -47,6 +47,45 @@ class UserController {
 
     res.status(201).json({ message: 'Usuário cadastrado com sucesso!' })
   }
+
+  async index(req: Request, res: Response) {
+    const querySchema = z.object({
+      role: z
+        .union([
+          z.enum(['student', 'teacher', 'manager']),
+          z.array(z.enum(['student', 'teacher', 'manager'])),
+        ])
+        .optional(),
+    })
+
+    const { role } = querySchema.parse(req.query)
+
+    let where = {}
+
+    if (Array.isArray(role)) {
+      where = {
+        role: {
+          in: role,
+        },
+      }
+    } else if (role) {
+      where = {
+        role,
+      }
+    }
+
+    const users = await prisma.user.findMany({
+      where,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+      },
+    })
+
+    res.json(users)
+  }
 }
 
 export { UserController }

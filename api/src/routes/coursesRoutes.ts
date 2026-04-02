@@ -10,4 +10,7 @@ coursesRoutes.get('/:id', coursesController.show)
 coursesRoutes.patch('/:id', coursesController.update)
 coursesRoutes.delete('/:id', coursesController.remove)
 
+coursesRoutes.post('/:courseId/:studentId', coursesController.addStudent)
+coursesRoutes.delete('/:courseId/:studentId', coursesController.removeStudent)
+
 export { coursesRoutes }
