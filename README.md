@@ -62,20 +62,20 @@ Antes de começar, certifique-se de ter instalado:
 
 2. Configure o .env
 
-Crie um arquivo .env na pasta api:
+   Crie um arquivo .env na pasta api:
 
-```
-DATABASE_URL=postgres://postgres:postgres@db:5432/music_school
-JWT_SECRET=supersecret
+   ```bash
+   DATABASE_URL=postgres://postgres:postgres@db:5432/music_school
+   JWT_SECRET=supersecret
 
-```
+   ```
 
 3. Suba o projeto com Docker
 
-```
-   docker compose up --build
+   ```bash
+      docker compose up --build
 
-```
+   ```
 
 4. A API estará disponível em:
    http://localhost:3333
