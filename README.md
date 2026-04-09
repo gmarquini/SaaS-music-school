@@ -7,10 +7,12 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 ### Funcionalidades Implementadas
 
 #### Autenticação
+
 - Cadastro de usuários
 - Login
 
 #### Cursos
+
 - Criar curso
 - Listar cursos
 - Ver detalhes de um curso
@@ -18,10 +20,12 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 - Deletar curso
 
 #### Relacionamentos
+
 - Adicionar aluno a um curso (em desenvolvimento)
 - Remover aluno de um curso (em desenvolvimento)
 
 #### Regras de Permissão
+
 - Gestores podem criar cursos
 - Professores podem ver cursos em que dão aula
 - Alunos podem ver cursos em que estão matriculados
@@ -49,67 +53,32 @@ Antes de começar, certifique-se de ter instalado:
 ## Instalação
 
 1. Clone o repositório:
+
    ```bash
-   git clone <url-do-repositorio>
+   git clone https://github.com/gmarquini/SaaS-music-school
    cd api
+
    ```
 
-2. Instale as dependências:
-   ```bash
-   npm install
-   ```
+2. Configure o .env
 
-3. Configure o banco de dados com Docker:
-   Crie um arquivo `docker-compose.yml` na raiz do projeto com o seguinte conteúdo:
-   ```yaml
-   version: '3.8'
-   services:
-     db:
-       image: postgres:15
-       container_name: saas-musica-db
-       environment:
-         POSTGRES_DB: saas_musica
-         POSTGRES_USER: user
-         POSTGRES_PASSWORD: password
-       ports:
-         - "5432:5432"
-       volumes:
-         - postgres_data:/var/lib/postgresql/data
-   volumes:
-     postgres_data:
-   ```
+Crie um arquivo .env na pasta api:
 
-4. Inicie o banco de dados:
-   ```bash
-   docker-compose up -d
-   ```
+```
+DATABASE_URL=postgres://postgres:postgres@db:5432/music_school
+JWT_SECRET=supersecret
 
-5. Configure as variáveis de ambiente:
-   Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
-   ```
-   DATABASE_URL="postgresql://user:password@localhost:5432/saas_musica?schema=public"
-   JWT_SECRET="your-secret-key"
-   ```
-
-6. Execute as migrações do Prisma:
-   ```bash
-   npx prisma migrate dev --name init
-   ```
-
-7. Gere o cliente Prisma:
-   ```bash
-   npx prisma generate
-   ```
-
-## Como Rodar
-
-Para rodar a aplicação em modo de desenvolvimento:
-
-```bash
-npm run dev
 ```
 
-O servidor será iniciado na porta 3333 (ou a porta configurada no código).
+3. Suba o projeto com Docker
+
+```
+   docker compose up --build
+
+```
+
+4. A API estará disponível em:
+   http://localhost:3333
 
 ## Estrutura do Projeto
 
@@ -149,14 +118,17 @@ api/
 ## API Endpoints
 
 ### Autenticação
+
 - `POST /sessions` - Login
 - `POST /users` - Cadastro de usuário
 
 ### Usuários
+
 - `GET /users` - Listar usuários (depende de permissões)
 - `GET /users/:id` - Detalhes de um usuário
 
 ### Cursos
+
 - `POST /courses` - Criar curso (apenas gestores)
 - `GET /courses` - Listar cursos
 - `GET /courses/:id` - Detalhes de um curso
