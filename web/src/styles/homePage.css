@@ -1,0 +1,111 @@
+.main {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(135deg, #e9e9e9 0%, #111111 100%);
+}
+
+.logo-name {
+  margin-left: 0.5rem;
+  color: black;
+}
+
+.icon {
+  width: 3rem;
+}
+
+.user-icon {
+  filter: invert(100%);
+}
+
+.logo {
+  font-family: 'Shrikhand', serif;
+  display: flex;
+  font-size: 1.5rem;
+}
+
+.login-register-box {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.login-register-box:hover {
+  transform: scale(1.1);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--primary-light);
+  min-height: calc(100vh - 6rem);
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--primary-dark);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero p {
+  color: var(--accent-burgundy);
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.hero-images {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-images img {
+  flex: 0 0 auto;
+}
+
+.sheet-img {
+  width: auto;
+  max-width: 600px;
+  height: auto;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.piano-img,
+.violin-img {
+  width: 300px;
+  height: 280px;
+  margin-top: 5%;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+.standard-button {
+  padding: 15px 20px;
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #c99f3d 100%);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.standard-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}

@@ -1,0 +1,18 @@
+.contract-plan {
+  width: 50rem;
+  background-color: var(--primary-dark);
+  margin-top: 3rem;
+  padding: 4rem;
+  color: var(--primary-light);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+  & button {
+    margin-top: 2rem;
+  }
+
+  h3 {
+    margin-top: 2rem;
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,21 @@
+:root {
+  --primary-dark: #223030; /* Azul escuro */
+  --primary-light: #efefe9; /* Amarelo claro */
+  --accent-gold: #e0c465; /* Ouro */
+  --accent-burgundy: #523d35; /* Bordô/Vinho */
+  --accent-warm: #ce9078; /* Tons quentes */
+  --bg-light: #959d90; /* Off-white quente */
+  --border-color: #c9b8a8; /* Borda discreta */
+  --focus-color: #d4af37; /* Ouro para foco */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}

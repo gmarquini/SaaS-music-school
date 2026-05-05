@@ -1,0 +1,16 @@
+.not-found-page {
+  margin: 5rem;
+  height: 40rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  & img {
+    height: 30rem;
+  }
+
+  & p:hover {
+    cursor: pointer;
+  }
+}

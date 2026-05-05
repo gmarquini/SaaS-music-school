@@ -1,0 +1,46 @@
+import { api } from './api'
+
+type SessionData = {
+  email: string
+  password: string
+}
+
+type RegisterData = {
+  name: string
+  email: string
+  password: string
+}
+
+type SessionResponse = {
+  token: string
+  user: {
+    id: string
+    name: string
+    email: string
+    role: string
+  }
+}
+
+export async function createSession(
+  data: SessionData
+): Promise<SessionResponse> {
+  try {
+    const response = await api.post<SessionResponse>('sessions', data)
+    console.log('Success: ', response.data)
+    return response.data
+  } catch (error: any) {
+    console.log(error.response?.data?.message || 'Erro no login')
+    throw error
+  }
+}
+
+export async function createUser(data: RegisterData) {
+  try {
+    const response = await api.post('users', data)
+    console.log('Usuário criado:', response.data)
+    return response.data
+  } catch (error: any) {
+    console.log(error.response?.data?.message || 'Erro no cadastro')
+    throw error
+  }
+}
