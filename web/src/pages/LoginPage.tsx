@@ -1,27 +1,41 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import type { FormEvent } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import '../styles/loginPage.css'
-import { createSession, createUser } from '../services/logIn'
+import { createSession, createUser, setAuthToken } from '../services/logIn'
+import { AuthContext } from '../context/AuthContext'
 
-type User = {
-  id: string
-  name: string
-  email: string
-  role: string
+interface LoginPageProps {
+  defaultPage?: 'login' | 'register'
 }
 
-type LoginComponentProps = {
-  onLoginSuccess: (user: User) => void
+type LoginPageState = {
+  defaultPage?: 'login' | 'register'
+  from: { pathname: string }
 }
 
-export function LoginPage({ onLoginSuccess }: LoginComponentProps) {
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('register')
+export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
+  const authContext = useContext(AuthContext)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const state = location.state as LoginPageState | null
+
+  const from = state?.from?.pathname ?? '/dashboard'
+  const [authMode, setAuthMode] = useState<'login' | 'register'>(
+    state?.defaultPage ?? defaultPage
+  )
+
+  if (!authContext) {
+    throw new Error('AuthContext não está disponível')
+  }
+
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const isRegister = authMode === 'register'
 
@@ -35,21 +49,29 @@ export function LoginPage({ onLoginSuccess }: LoginComponentProps) {
       }
 
       try {
+        setIsLoading(true)
         await createUser({ name, email, password })
         alert('Cadastro realizado com sucesso! Volte ao login para acessar.')
         setAuthMode('login')
       } catch {
         alert('Falha no cadastro. Verifique os dados e tente novamente.')
+      } finally {
+        setIsLoading(false)
       }
 
       return
     }
 
     try {
-      const { user } = await createSession({ email, password })
-      onLoginSuccess(user)
+      setIsLoading(true)
+      const { user, token } = await createSession({ email, password })
+      setAuthToken(token)
+      authContext.login(user, token)
+      navigate(from, { replace: true })
     } catch {
       alert('Falha no login. Verifique seu email e senha.')
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -163,8 +185,12 @@ export function LoginPage({ onLoginSuccess }: LoginComponentProps) {
               </div>
             )}
 
-            <button type="submit" className="login-button">
-              {isRegister ? 'Cadastrar' : 'Entrar'}
+            <button type="submit" className="login-button" disabled={isLoading}>
+              {isLoading
+                ? 'Carregando...'
+                : isRegister
+                  ? 'Cadastrar'
+                  : 'Entrar'}
             </button>
           </form>
 

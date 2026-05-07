@@ -9,7 +9,7 @@ export function Home() {
   const navigate = useNavigate()
 
   function navigateToLogin() {
-    navigate('/login')
+    navigate('/login', { state: { defaultPage: 'register' } })
   }
 
   return (
