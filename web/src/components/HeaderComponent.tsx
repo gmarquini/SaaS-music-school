@@ -24,7 +24,7 @@ export function HeaderComponent() {
 
   return (
     <div>
-      <header>
+      <header className="main-header">
         <div className="logo" onClick={navigateToHome}>
           <img src={pianoIcon} alt="" className="icon" />
           <div className="logo-name">

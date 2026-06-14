@@ -1,5 +1,5 @@
 import { AppError } from '@/utils/AppError'
-import { Instruments, UserRole } from '@prisma/client'
+import { SchoolRole } from '@prisma/client'
 import { Request, Response } from 'express'
 import { prisma } from '@/database/prisma'
 import z from 'zod'
@@ -10,8 +10,8 @@ export class CoursesController {
     const bodySchema = z.object({
       name: z.string().min(3, { message: 'Insert a valid name' }),
       price: z.number().positive(),
-      instrument: z.enum(Instruments).default(Instruments.other),
       teacherId: z.string().uuid(),
+      schoolId: z.string().uuid(),
       studentsIds: z.array(z.string().uuid()).optional(),
     })
 

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, useEffect, type ReactNode } from 'react'
 import { AuthContext, type User } from './AuthContext'
 import { api } from '../services/api'
 
@@ -30,9 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   // Configurar token na inicialização
-  if (token && !api.defaults.headers.common['Authorization']) {
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`
-  }
+  useEffect(() => {
+    if (token && !api.defaults.headers.common['Authorization']) {
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    }
+  }, [token])
 
   return (
     <AuthContext.Provider

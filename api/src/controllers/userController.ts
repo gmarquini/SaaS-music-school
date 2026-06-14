@@ -1,6 +1,5 @@
-import { Request, Response, NextFunction } from 'express'
+import { Request, Response } from 'express'
 import { prisma } from '@/database/prisma'
-import { UserRole } from '@prisma/client'
 import { z } from 'zod'
 import { AppError } from '@/utils/AppError'
 import { hash } from 'bcrypt'
@@ -20,10 +19,9 @@ class UserController {
       password: z
         .string()
         .min(6, { message: 'Senha deve conter pelo menos 6 caracteres.' }),
-      role: z.enum([UserRole.student]).default(UserRole.student),
     })
 
-    const { name, email, password, role } = bodySchema.parse(req.body)
+    const { name, email, password } = bodySchema.parse(req.body)
 
     // valida e-mail único
     const UserWithSameEmail = await prisma.user.findUnique({ where: { email } })
@@ -41,7 +39,6 @@ class UserController {
         name,
         email,
         password: hashedPassword,
-        role,
       },
     })
 
@@ -50,7 +47,7 @@ class UserController {
 
   async index(req: Request, res: Response) {
     const querySchema = z.object({
-      role: z
+      membership: z
         .union([
           z.enum(['student', 'teacher', 'manager']),
           z.array(z.enum(['student', 'teacher', 'manager'])),
@@ -58,19 +55,19 @@ class UserController {
         .optional(),
     })
 
-    const { role } = querySchema.parse(req.query)
+    const { membership } = querySchema.parse(req.query)
 
     let where = {}
 
-    if (Array.isArray(role)) {
+    if (Array.isArray(membership)) {
       where = {
         role: {
-          in: role,
+          in: membership,
         },
       }
-    } else if (role) {
+    } else if (membership) {
       where = {
-        role,
+        membership,
       }
     }
 
@@ -80,7 +77,7 @@ class UserController {
         id: true,
         name: true,
         email: true,
-        role: true,
+        memberships: true,
       },
     })
 

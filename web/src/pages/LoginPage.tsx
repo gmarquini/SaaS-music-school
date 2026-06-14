@@ -148,7 +148,7 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
                   className="toggle-password"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? '👁️' : '🫥'}
+                  {showPassword ? '👁️' : '❌'}
                 </button>
               </div>
             </div>

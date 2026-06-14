@@ -12,33 +12,28 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole {
+enum SchoolRole {
+  student
   teacher
   manager
-  student
 }
 
-enum Instruments {
-  piano
-  violin
-  guitar
-  eGuitar
-  keyboard
-  singing
-  cello
-  flute
-  other
+enum Plan {
+  free
+  premium
 }
 
 model User {
   id String @id @default(uuid())
+
   name String
   email String @unique
   password String
 
-  role UserRole @default(student)
+  subscriptionPlan Plan @default(free)
 
-  createdCourses Course[] @relation("ManagerCourses")
+  memberships Membership[]
+
   teachingCourses Course[] @relation("TeacherCourses")
   enrolledCourses Course[] @relation("StudentCourses")
 
@@ -48,22 +43,53 @@ model User {
   @@map("users")
 }
 
+model School {
+  id String @id @default(uuid())
+
+  name String
+  rooms String[] @default([])
+
+  memberships Membership[]
+  courses Course[] @relation("SchoolCourses")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
 model Course {
   id String @id @default(uuid())
+
   name String
   price Float
-  instrument Instruments
 
-// quem criou
-  managerId String
-  manager User @relation("ManagerCourses", fields: [managerId], references: [id])
-
-// professor
   teacherId String
+  schoolId String
+  
   teacher User @relation("TeacherCourses", fields: [teacherId], references: [id])
 
-// alunos (many-to-many)
   students User[] @relation("StudentCourses")
+
+  school School @relation("SchoolCourses", fields: [schoolId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("courses")
 }
+
+model Membership {
+  id String @id @default(uuid())
+
+  userId String
+  schoolId String
+
+  role SchoolRole
+
+  price Float?
+
+  user User @relation(fields: [userId], references: [id])
+  school School @relation(fields: [schoolId], references: [id])
+
+  @@unique([userId, schoolId])
+}
+

@@ -32,7 +32,7 @@ class SessionController {
 
     const secret = process.env.JWT_SECRET
 
-    const token = sign({ role: user.role ?? 'student' }, secret, {
+    const token = sign({}, secret, {
       subject: user.id,
       expiresIn: '1d',
     })

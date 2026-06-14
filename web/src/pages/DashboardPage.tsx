@@ -4,11 +4,21 @@ import { getCourses } from '../services/api'
 import type { Course } from '../services/api'
 import '../styles/dashboard.css'
 import { OptionsComponent } from '../components/OptionsComponent'
+import { useNavigate } from 'react-router-dom'
 
 export function DashboardPage() {
   const authContext = useContext(AuthContext)
   const [courses, setCourses] = useState<Course[]>([])
   const [loading, setLoading] = useState(true)
+  const navigate = useNavigate()
+
+  function NavigateToCoursePage() {
+    navigate('/course')
+  }
+
+  function NavigateToNewCoursePage() {
+    navigate('/newCoursePage')
+  }
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -60,9 +70,21 @@ export function DashboardPage() {
               </div>
             </div>
             <div className="courses-list">
-              <h3>Cursos</h3>
+              <header className="courses-header">
+                <h3>Cursos</h3>
+                <button
+                  className="standard-button"
+                  onClick={NavigateToNewCoursePage}
+                >
+                  Adicionar curso
+                </button>
+              </header>
               {courses.map((course) => (
-                <div key={course.id} className="course-item">
+                <div
+                  key={course.id}
+                  className="course-item"
+                  onClick={NavigateToCoursePage}
+                >
                   <h4>{course.name}</h4>
                   <p>Professor: {course.teacher.name}</p>
                   <p>Instrumento: {course.instrument}</p>

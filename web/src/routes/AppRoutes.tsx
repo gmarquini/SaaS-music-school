@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom'
 import { useContext, type ReactNode } from 'react'
 import { Home } from '../pages/HomePage'
 import { NotFoundPage } from '../pages/NotFoundPage'
@@ -6,6 +6,8 @@ import { HeaderComponent } from '../components/HeaderComponent'
 import { LoginPage } from '../pages/LoginPage'
 import { DashboardPage } from '../pages/DashboardPage'
 import { AuthContext } from '../context/AuthContext'
+import { CoursePage } from '../pages/CoursePage'
+import { NewCoursePage } from '../pages/NewCoursePage'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const authContext = useContext(AuthContext)
@@ -15,23 +17,28 @@ function RequireAuth({ children }: { children: ReactNode }) {
     return <Navigate to="/login" state={{ from: location }} replace />
   }
 
-  return children
+  return <>{children}</>
 }
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HeaderComponent />}>
-        <Route path="/" index element={<Home />} />
-        <Route path="/login" element={<LoginPage defaultPage="login" />} />
+        <Route index element={<Home />} />
+        <Route path="login" element={<LoginPage defaultPage="login" />} />
+
+        {/* Rotas protegidas */}
         <Route
-          path="/dashboard"
           element={
             <RequireAuth>
-              <DashboardPage />
+              <Outlet />
             </RequireAuth>
           }
-        />
+        >
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="course" element={<CoursePage />} />
+          <Route path="newCoursePage" element={<NewCoursePage />} />
+        </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

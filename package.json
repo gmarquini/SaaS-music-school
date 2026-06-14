@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev:db": "docker compose up -d",
+    "dev:api": "cd api && npm run dev",
+    "dev:web": "cd web && npm run dev",
+    "dev": "concurrently \"npm run dev:db\" \"npm run dev:api\" \"npm run dev:web\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

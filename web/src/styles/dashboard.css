@@ -66,6 +66,17 @@
   margin: 0;
 }
 
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  & .standard-button {
+    margin-top: 0;
+    margin-bottom: 10px;
+    background: var(--accent-gold);
+  }
+}
+
 .courses-list {
   background-color: var(--primary-light);
   border: 1px solid var(--border-color);
