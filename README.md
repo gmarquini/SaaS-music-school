@@ -56,63 +56,90 @@ Antes de começar, certifique-se de ter instalado:
 
    ```bash
    git clone https://github.com/gmarquini/SaaS-music-school
-   cd api
-
+   cd SaaS-music-school
    ```
 
 2. Configure o .env
 
-   Crie um arquivo .env na pasta api:
+   Crie um arquivo `.env` na pasta `api` com o seguinte conteúdo:
 
    ```bash
    DATABASE_URL=postgres://postgres:postgres@db:5432/music_school
    JWT_SECRET=supersecret
-
    ```
 
-3. Suba o projeto com Docker
+3. Instale as dependências:
 
    ```bash
-      docker compose up --build
-
+   cd api
+   npm install
+   cd ../web
+   npm install
+   cd ..
+   npm install
    ```
 
-4. A API estará disponível em:
+4. Inicie o projeto completo pela raíz:
+
+   ```bash
+   npm run dev
+   ```
+
+5. A API estará disponível em:
    http://localhost:3333
 
 ## Estrutura do Projeto
 
 ```
-api/
-├── prisma/
-│   ├── schema.prisma          # Esquema do banco de dados
-│   └── migrations/            # Migrações do banco
-├── src/
-│   ├── app.ts                 # Configuração do Express
-│   ├── server.ts              # Inicialização do servidor
-│   ├── controllers/           # Controladores da API
-│   │   ├── coursesController.ts
-│   │   ├── sessionsController.ts
-│   │   └── userController.ts
-│   ├── database/
-│   │   └── prisma.ts          # Cliente Prisma
-│   ├── middlewares/           # Middlewares
-│   │   ├── authMiddleware.ts
-│   │   └── errorHandling.ts
-│   ├── routes/                # Definição das rotas
-│   │   ├── coursesRoutes.ts
-│   │   ├── sessionRoutes.ts
-│   │   ├── userRoutes.ts
-│   │   └── index.ts
-│   ├── types/                 # Tipos TypeScript
-│   │   └── express.ts
-│   └── utils/                 # Utilitários
-│       └── AppError.ts
-├── .env                       # Variáveis de ambiente (não versionado)
-├── .gitignore
+.
+├── api/
+│   ├── prisma/
+│   │   ├── schema.prisma          # Esquema do banco de dados
+│   │   └── migrations/            # Migrações do banco
+│   ├── src/
+│   │   ├── app.ts                 # Configuração do Express
+│   │   ├── server.ts              # Inicialização do servidor
+│   │   ├── controllers/           # Controladores da API
+│   │   │   ├── coursesController.ts
+│   │   │   ├── sessionsController.ts
+│   │   │   └── userController.ts
+│   │   ├── database/
+│   │   │   └── prisma.ts          # Cliente Prisma
+│   │   ├── middlewares/           # Middlewares
+│   │   │   ├── authMiddleware.ts
+│   │   │   └── errorHandling.ts
+│   │   ├── routes/                # Definição das rotas
+│   │   │   ├── coursesRoutes.ts
+│   │   │   ├── sessionRoutes.ts
+│   │   │   ├── userRoutes.ts
+│   │   │   └── index.ts
+│   │   ├── types/                 # Tipos TypeScript
+│   │   │   └── express.ts
+│   │   └── utils/                 # Utilitários
+│   │       └── AppError.ts
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── README.md
+├── web/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── styles/
+│   ├── package.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   ├── vite.config.ts
+│   └── eslint.config.js
+├── docker-compose.yml
 ├── package.json
-├── tsconfig.json
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## API Endpoints
