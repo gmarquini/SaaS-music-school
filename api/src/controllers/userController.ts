@@ -36,9 +36,10 @@ class UserController {
           z.array(z.enum(["student", "teacher", "manager"])),
         ])
         .optional(),
+      page: z.coerce.number().int().min(1).default(1),
     });
 
-    const { membership } = querySchema.parse(req.query);
+    const { membership, page } = querySchema.parse(req.query);
 
     let where = {};
 
@@ -54,7 +55,14 @@ class UserController {
       };
     }
 
+    const perPage = 20;
+
     const users = await prisma.user.findMany({
+      take: perPage,
+      skip: (page - 1) * perPage,
+      orderBy: {
+        createdAt: "desc",
+      },
       where,
       select: {
         id: true,
