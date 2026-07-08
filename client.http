@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:3333
+@authToken = {{authenticate.response.body.access_token}}
+
+# @name create_account
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "name": "Fulano de Tal",
+  "email": "fulano@email.com.br",
+  "password": "123123"
+}
+
+###
+
+# @name authenticate
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+  "email": "fulano@email.com.br",
+  "password": "123123"
+}
+
+###
+
+# @name list users
+GET {{baseUrl}}/user
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Nova pergunta 2",
+  "content": "Teste"
+}
+
+###
+
+# @name fetch_recent_students
+GET {{baseUrl}}/user?page=1
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
