@@ -1,16 +1,16 @@
-import { Router } from 'express'
-import { userRoutes } from './userRoutes'
-import { sessionRoutes } from './sessionRoutes'
-import { coursesRoutes } from './coursesRoutes'
-import { schoolRoutes } from './schoolRoutes'
+import { Router } from "express";
+import { userRoutes } from "./userRoutes";
+import { sessionRoutes } from "./sessionRoutes";
+import { coursesRoutes } from "./coursesRoutes";
+import { schoolRoutes } from "./schoolRoutes";
 
-import { authMiddleware } from '@/middlewares/authMiddleware'
+import { authMiddleware } from "@/middlewares/authMiddleware";
 
-const routes = Router()
+const routes = Router();
 
-routes.use('/users', userRoutes)
-routes.use('/sessions', sessionRoutes)
-routes.use('/courses', authMiddleware, coursesRoutes)
-routes.use('/schools', authMiddleware, schoolRoutes)
+routes.use("/user", userRoutes);
+routes.use("/session", sessionRoutes);
+routes.use("/course", authMiddleware, coursesRoutes);
+routes.use("/school", authMiddleware, schoolRoutes);
 
-export { routes }
+export { routes };

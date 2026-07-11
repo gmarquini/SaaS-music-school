@@ -1,8 +1,8 @@
-import {User} from '@/entities/User'
+import { User } from "@/entities/User";
 
-export interface UserRepository {
-    create(user: User): Promise<User | null>
-    findByEmail(email: string): Promise<User | null>
-    findById(id: string): Promise<User | null>
-    update(id: string, data: Partial<User>): Promise<User | null>
+export abstract class UserRepository {
+  abstract create(user: User): Promise<User | null>;
+  abstract findByEmail(email: string): Promise<User | null>;
+  abstract findById(id: string): Promise<User | null>;
+  abstract update(id: string, data: Partial<User>): Promise<User | null>;
 }

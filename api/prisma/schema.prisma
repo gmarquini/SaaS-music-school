@@ -19,23 +19,23 @@ enum SchoolRole {
 }
 
 enum Plan {
-  free
+  basic
   premium
 }
 
 model User {
   id String @id @default(uuid())
 
-  name String
-  email String @unique
+  name     String
+  email    String @unique
   password String
 
-  subscriptionPlan Plan @default(free)
+  subscriptionPlan Plan @default(basic)
 
   memberships Membership[]
 
-  teachingCourses Course[] @relation("TeacherCourses")
-  enrolledCourses Course[] @relation("StudentCourses")
+  teachingLessons Lesson[] @relation("TeacherLessons")
+  enrolledLessons Lesson[] @relation("StudentLessons")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -46,50 +46,52 @@ model User {
 model School {
   id String @id @default(uuid())
 
-  name String
+  name  String
   rooms String[] @default([])
 
   memberships Membership[]
-  courses Course[] @relation("SchoolCourses")
+  lessons     Lesson[]     @relation("SchoolLessons")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 }
 
-model Course {
+model Lesson {
   id String @id @default(uuid())
 
-  name String
+  name  String
   price Float
 
   teacherId String
-  schoolId String
-  
-  teacher User @relation("TeacherCourses", fields: [teacherId], references: [id])
+  schoolId  String
 
-  students User[] @relation("StudentCourses")
+  teacher User @relation("TeacherLessons", fields: [teacherId], references: [id])
 
-  school School @relation("SchoolCourses", fields: [schoolId], references: [id])
+  students User[] @relation("StudentLessons")
+
+  school School @relation("SchoolLessons", fields: [schoolId], references: [id])
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@map("courses")
+  @@map("lessons")
 }
 
 model Membership {
   id String @id @default(uuid())
 
-  userId String
+  userId   String
   schoolId String
 
   role SchoolRole
 
   price Float?
 
-  user User @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
   school School @relation(fields: [schoolId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@unique([userId, schoolId])
 }
-
