@@ -1,10 +1,30 @@
+## Requisitos Funcionais
+
+### Usuário
+
+[X] - Cadastrar usuário
+[ ] - Atualizar usuário
+[ ] - Deletar usuário
+[ ] - Quando um usuário faz cadastro, ele deve ser registrado como um regular user.
+
+### Sessão
+
+[X] - Criar sessão
+
+### Escola
+
+[X] - Criar escola
+[ ] - Atualizar escola
+[ ] - Deletar escola
+
+### Membership
+
+[X] - Criar Membership
+[ ] - atualizar membership
+[ ] - deletar membership
+
 ## Regras de negócio
 
-[ ] - Quando um usuário faz cadastro, ele deve ser registrado como um regular user.
-[ ] - Deve ser possível atualizar os dados de um usuário.
-[ ] - Um manager deve ser dono de uma escola.
-[ ] - Todo professor e aluno deve ser associado a uma escola.
-[ ] - As entidades devem ser: Usuário, Escola, Curso, Aula e Membership.
 [ ] - Membership é a relação que o usuário tem com uma escola específica, podendo se relacionar com escolas diferentes:
 
 - deve ter o seu id
@@ -15,4 +35,4 @@
 - school School @relation(...)
 
 [ ] - Usuários plano free podem navegar pelo site, ser aluno de uma escola, ser professor de uma escola.
-[ ] - Usuários plano premium podem navegar pelo site, ser aluno, professor, criar escolas, e ter acesso à recursos avançados.
+[ ] - Usuários plano premium podem criar escolas, e ter acesso à recursos avançados.

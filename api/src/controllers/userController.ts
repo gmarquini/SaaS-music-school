@@ -30,52 +30,6 @@ class UserController {
 
     res.status(201).json({ user });
   };
-
-  index = async (req: Request, res: Response) => {
-    const querySchema = z.object({
-      membership: z
-        .union([
-          z.enum(["student", "teacher", "manager"]),
-          z.array(z.enum(["student", "teacher", "manager"])),
-        ])
-        .optional(),
-      page: z.coerce.number().int().min(1).default(1),
-    });
-
-    const { membership, page } = querySchema.parse(req.query);
-
-    let where = {};
-
-    if (Array.isArray(membership)) {
-      where = {
-        role: {
-          in: membership,
-        },
-      };
-    } else if (membership) {
-      where = {
-        membership,
-      };
-    }
-
-    const perPage = 20;
-
-    const users = await prisma.user.findMany({
-      take: perPage,
-      skip: (page - 1) * perPage,
-      orderBy: {
-        createdAt: "desc",
-      },
-      where,
-      select: {
-        id: true,
-        name: true,
-        email: true,
-      },
-    });
-
-    res.json(users);
-  };
 }
 
 export { UserController };
