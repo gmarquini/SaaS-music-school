@@ -1,33 +1,44 @@
 import { User } from "@/entities/User";
 import { UserRepository } from "../user-repository";
 import { prisma } from "@/database/prisma";
+import { PrismaUserMapper } from "@/mappers/user-mapper";
+import { UpdateUserDTO } from "@/types/UpdateUserDTO";
 
 export class PrismaUserRepository implements UserRepository {
-  create(user: User): Promise<User | null> {
-    prisma.user.create({
-      data: {
-        name: user.name,
-        email: user.email,
-        password: user.password,
-      },
-    });
+  async create(user: User): Promise<User> {
+    const raw = prisma.user.create({ data: PrismaUserMapper.toPrisma(user) });
 
-    return Promise.resolve(user);
+    return PrismaUserMapper.toDomain(raw);
   }
-  findByEmail(email: string): Promise<User | null> {
+  async findByEmail(email: string): Promise<User> {
     const user = prisma.user.findUnique({
       where: {
         email,
       },
     });
 
-    return { user };
+    return PrismaUserMapper.toDomain(user);
   }
 
-  findById(id: string): Promise<User | null> {
-    throw new Error("Method not implemented.");
+  async findById(id: string): Promise<User | null> {
+    const user = prisma.user.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    return user ? PrismaUserMapper.toDomain(user) : null;
   }
-  update(id: string, data: Partial<User>): Promise<User | null> {
-    throw new Error("Method not implemented.");
+  async update(id: string, data: UpdateUserDTO): Promise<User> {
+    const user = await prisma.user.update({
+      where: {
+        id,
+      },
+      data: {
+        ...data,
+      },
+    });
+
+    return PrismaUserMapper.toDomain(user);
   }
 }

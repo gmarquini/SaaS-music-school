@@ -6,11 +6,11 @@
     "rootDir": ".",
     "outDir": "./dist",
 
-    "baseUrl": ".",
-
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
+
+    "types": ["vitest/globals"],
 
     "module": "commonjs",
     "esModuleInterop": true,

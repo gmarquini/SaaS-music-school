@@ -1,3 +1,4 @@
+import { UpdateUserDTO } from "@/types/UpdateUserDTO";
 import { randomUUID } from "crypto";
 
 interface UserProps {
@@ -5,7 +6,6 @@ interface UserProps {
   email: string;
   password: string;
   subscriptionPlan?: "basic" | "premium";
-  memberships?: string[];
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -38,13 +38,37 @@ export class User implements UserProps {
   get subscriptionPlan() {
     return this.props.subscriptionPlan;
   }
-  get memberships() {
-    return this.props.memberships;
-  }
   get createdAt() {
     return this.props.createdAt;
   }
   get updatedAt() {
     return this.props.updatedAt;
+  }
+
+  update(data: UpdateUserDTO) {
+    if (data.name !== undefined) {
+      this.props.name = data.name;
+    }
+    if (data.email !== undefined) {
+      this.props.email = data.email;
+    }
+    if (data.password !== undefined) {
+      this.props.password = data.password;
+    }
+    if (data.subscriptionPlan !== undefined) {
+      this.props.subscriptionPlan = data.subscriptionPlan;
+    }
+    this.props.updatedAt = new Date();
+  }
+
+  toJSON() {
+    return {
+      id: this.id,
+      name: this.name,
+      email: this.email,
+      subscriptionPlan: this.subscriptionPlan,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+    };
   }
 }

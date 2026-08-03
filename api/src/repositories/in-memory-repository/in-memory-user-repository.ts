@@ -1,5 +1,7 @@
 import { User } from "./../../entities/User";
 import { UserRepository } from "../user-repository";
+import { UpdateUserDTO } from "@/types/UpdateUserDTO";
+import { AppError } from "@/utils/AppError";
 
 export class InMemoryUserRepository implements UserRepository {
   private repository: User[] = [];
@@ -19,7 +21,15 @@ export class InMemoryUserRepository implements UserRepository {
     return user || null;
   }
 
-  async update(id: string, data: Partial<User>): Promise<User | null> {
-    return Promise.resolve(null); // deixar vazio por enquanto
+  async update(id: string, data: UpdateUserDTO): Promise<User | null> {
+    const user = this.repository.find((user) => user.id === id);
+
+    if (!user) {
+      throw new AppError("Usuário não encontrado");
+    }
+
+    user.update(data);
+
+    return user;
   }
 }

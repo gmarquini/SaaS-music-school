@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { CreateUserUseCase } from "./create-user-use-case";
-import { InMemoryUserRepository } from "../repositories/in-memory-repository/in-memory-user-repository";
-import { AppError } from "../utils/AppError";
+import { InMemoryUserRepository } from "@/repositories/in-memory-repository/in-memory-user-repository";
+import { AppError } from "@/utils/AppError";
 
 describe("CreateUserUseCase", () => {
   let repository: InMemoryUserRepository;

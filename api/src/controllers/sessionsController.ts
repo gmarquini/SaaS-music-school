@@ -1,46 +1,29 @@
-import { Request, Response } from 'express'
-import z from 'zod'
-import { prisma } from '@/database/prisma'
-import { AppError } from '@/utils/AppError'
-import { compare } from 'bcrypt'
-import { sign } from 'jsonwebtoken'
+import { Request, Response } from "express";
+import z from "zod";
+import { prisma } from "@/database/prisma";
+import { AppError } from "@/utils/AppError";
+import { AuthUserUseCase } from "@/use-cases/user-use-cases/auth-user-use-case";
+import { PrismaUserRepository } from "@/repositories/Prisma/prisma-repository";
 
 class SessionController {
   async create(req: Request, res: Response) {
     const bodySchema = z.object({
-      email: z.string().email(),
+      email: z.email(),
       password: z.string().min(6),
-    })
+    });
 
-    const { email, password } = bodySchema.parse(req.body)
+    const { email, password } = bodySchema.parse(req.body);
 
-    const user = await prisma.user.findUnique({ where: { email } })
+    const prismaUserRepository = new PrismaUserRepository();
+    const authUserUseCase = new AuthUserUseCase(prismaUserRepository);
 
-    if (!user) {
-      throw new AppError('Invalid email or password')
-    }
+    const authenticate = authUserUseCase.execute({
+      email,
+      password,
+    });
 
-    const matchedPassword = await compare(password, user.password)
-
-    if (!matchedPassword) {
-      throw new AppError('Invalid email or password')
-    }
-
-    if (!process.env.JWT_SECRET) {
-      throw new AppError('Authentication error')
-    }
-
-    const secret = process.env.JWT_SECRET
-
-    const token = sign({}, secret, {
-      subject: user.id,
-      expiresIn: '1d',
-    })
-
-    const { password: hashedPassword, ...userWithoutPassword } = user
-
-    return res.json({ token, user: userWithoutPassword })
+    return res.json(authenticate);
   }
 }
 
-export { SessionController }
+export { SessionController };

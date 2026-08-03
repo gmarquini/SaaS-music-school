@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { z } from "zod";
-import { CreateUserUseCase } from "@/use-cases/create-user-use-case";
+import { CreateUserUseCase } from "@/use-cases/user-use-cases/create-user-use-case";
 import { prisma } from "@/database/prisma";
 import { PrismaUserRepository } from "@/repositories/Prisma/prisma-repository";
 
@@ -71,7 +71,6 @@ class UserController {
         id: true,
         name: true,
         email: true,
-        memberships: true,
       },
     });
 
