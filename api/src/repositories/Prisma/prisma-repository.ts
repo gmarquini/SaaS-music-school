@@ -6,18 +6,24 @@ import { UpdateUserDTO } from "@/types/UpdateUserDTO";
 
 export class PrismaUserRepository implements UserRepository {
   async create(user: User): Promise<User> {
-    const raw = prisma.user.create({ data: PrismaUserMapper.toPrisma(user) });
+    const raw = await prisma.user.create({
+      data: PrismaUserMapper.toPrisma(user),
+    });
 
     return PrismaUserMapper.toDomain(raw);
   }
-  async findByEmail(email: string): Promise<User> {
-    const user = prisma.user.findUnique({
+  async findByEmail(email: string): Promise<User | null> {
+    const raw = await prisma.user.findUnique({
       where: {
         email,
       },
     });
 
-    return PrismaUserMapper.toDomain(user);
+    if (!raw) {
+      return null;
+    }
+
+    return PrismaUserMapper.toDomain(raw);
   }
 
   async findById(id: string): Promise<User | null> {

@@ -11,7 +11,7 @@ class UserController {
     this.prismaUserRepository = new PrismaUserRepository();
   }
 
-  async create(req: Request, res: Response) {
+  create = async (req: Request, res: Response) => {
     const bodySchema = z.object({
       name: z
         .string()
@@ -29,9 +29,9 @@ class UserController {
     const user = await createUserUseCase.execute({ name, email, password });
 
     res.status(201).json({ user });
-  }
+  };
 
-  async index(req: Request, res: Response) {
+  index = async (req: Request, res: Response) => {
     const querySchema = z.object({
       membership: z
         .union([
@@ -75,7 +75,7 @@ class UserController {
     });
 
     res.json(users);
-  }
+  };
 }
 
 export { UserController };

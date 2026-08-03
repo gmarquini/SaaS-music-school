@@ -1,9 +1,10 @@
 ## Regras de negócio
 
 [ ] - Quando um usuário faz cadastro, ele deve ser registrado como um regular user.
+[ ] - Deve ser possível atualizar os dados de um usuário.
 [ ] - Um manager deve ser dono de uma escola.
 [ ] - Todo professor e aluno deve ser associado a uma escola.
-[ ] - As entidades devem ser: Usuário, Escola, Curso e Aula e Membership.
+[ ] - As entidades devem ser: Usuário, Escola, Curso, Aula e Membership.
 [ ] - Membership é a relação que o usuário tem com uma escola específica, podendo se relacionar com escolas diferentes:
 
 - deve ter o seu id

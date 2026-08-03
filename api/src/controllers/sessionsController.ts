@@ -1,7 +1,5 @@
 import { Request, Response } from "express";
 import z from "zod";
-import { prisma } from "@/database/prisma";
-import { AppError } from "@/utils/AppError";
 import { AuthUserUseCase } from "@/use-cases/user-use-cases/auth-user-use-case";
 import { PrismaUserRepository } from "@/repositories/Prisma/prisma-repository";
 
