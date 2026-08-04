@@ -5,7 +5,7 @@
 [X] - Cadastrar usuário
 [ ] - Atualizar usuário
 [ ] - Deletar usuário
-[ ] - Quando um usuário faz cadastro, ele deve ser registrado como um regular user.
+[ ] - Quando um usuário faz cadastro, ele deve ser registrado como plano "basic".
 
 ### Sessão
 
