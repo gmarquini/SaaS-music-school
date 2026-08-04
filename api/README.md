@@ -34,5 +34,11 @@
 - user User @relation(...)
 - school School @relation(...)
 
-[ ] - Usuários plano free podem navegar pelo site, ser aluno de uma escola, ser professor de uma escola.
-[ ] - Usuários plano premium podem criar escolas, e ter acesso à recursos avançados.
+[ ] - Plano Basic:
+
+- Pesquisa escolas
+- Visualiza perfil das escolas
+- Entra como professor ou aluno (por convite)
+- Edita perfil
+
+  [ ] - Usuários plano premium podem criar escolas, e ter acesso à recursos avançados.

@@ -1,23 +1,24 @@
-import { Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom'
-import { useContext, type ReactNode } from 'react'
-import { Home } from '../pages/HomePage'
-import { NotFoundPage } from '../pages/NotFoundPage'
-import { HeaderComponent } from '../components/HeaderComponent'
-import { LoginPage } from '../pages/LoginPage'
-import { DashboardPage } from '../pages/DashboardPage'
-import { AuthContext } from '../context/AuthContext'
-import { CoursePage } from '../pages/CoursePage'
-import { NewCoursePage } from '../pages/NewCoursePage'
+import { Routes, Route, Navigate, useLocation, Outlet } from "react-router-dom";
+import { useContext, type ReactNode } from "react";
+import { Home } from "../pages/HomePage";
+import { NotFoundPage } from "../pages/NotFoundPage";
+import { HeaderComponent } from "../components/HeaderComponent";
+import { LoginPage } from "../pages/LoginPage";
+import { DashboardPage } from "../pages/DashboardPage";
+import { AuthContext } from "../context/AuthContext";
+import { CoursePage } from "../pages/CoursePage";
+import { NewCoursePage } from "../pages/NewCoursePage";
+import { ExplorePage } from "../pages/ExplorePage";
 
 function RequireAuth({ children }: { children: ReactNode }) {
-  const authContext = useContext(AuthContext)
-  const location = useLocation()
+  const authContext = useContext(AuthContext);
+  const location = useLocation();
 
   if (!authContext?.isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  return <>{children}</>
+  return <>{children}</>;
 }
 
 export function AppRoutes() {
@@ -38,9 +39,10 @@ export function AppRoutes() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="course" element={<CoursePage />} />
           <Route path="newCoursePage" element={<NewCoursePage />} />
+          <Route path="explore" element={<ExplorePage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
-  )
+  );
 }

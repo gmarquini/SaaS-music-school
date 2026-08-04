@@ -1,24 +1,24 @@
-import userIcon from '../assets/user-icon.svg'
-import pianoIcon from '../assets/piano-icon.svg'
-import { Outlet } from 'react-router-dom'
-import '../styles/header.css'
-import { useNavigate } from 'react-router-dom'
-import { AuthContext } from '../context/AuthContext'
-import { useContext } from 'react'
+import userIcon from "../assets/user-icon.svg";
+import pianoIcon from "../assets/piano-icon.svg";
+import { Outlet } from "react-router-dom";
+import "../styles/header.css";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+import { useContext } from "react";
 
 export function HeaderComponent() {
-  const navigate = useNavigate()
-  const authContext = useContext(AuthContext)
+  const navigate = useNavigate();
+  const authContext = useContext(AuthContext);
 
   function navigateToHome() {
-    navigate('/')
+    navigate("/");
   }
 
   function navigateToDashboard() {
     if (!authContext?.isAuthenticated) {
-      navigate('/login', { state: { defaultPage: 'login' } })
+      navigate("/login", { state: { defaultPage: "login" } });
     } else {
-      navigate('/dashboard')
+      navigate("/dashboard");
     }
   }
 
@@ -43,5 +43,5 @@ export function HeaderComponent() {
 
       <Outlet />
     </div>
-  )
+  );
 }

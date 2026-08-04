@@ -1,51 +1,51 @@
-import { useContext, useEffect, useState } from 'react'
-import { AuthContext } from '../context/AuthContext'
-import { getCourses } from '../services/api'
-import type { Course } from '../services/api'
-import '../styles/dashboard.css'
-import { OptionsComponent } from '../components/OptionsComponent'
-import { useNavigate } from 'react-router-dom'
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../context/AuthContext";
+import { getCourses } from "../services/api";
+import type { Course } from "../services/api";
+import "../styles/dashboard.css";
+import { OptionsComponent } from "../components/OptionsComponent";
+import { useNavigate } from "react-router-dom";
 
 export function DashboardPage() {
-  const authContext = useContext(AuthContext)
-  const [courses, setCourses] = useState<Course[]>([])
-  const [loading, setLoading] = useState(true)
-  const navigate = useNavigate()
+  const authContext = useContext(AuthContext);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   function NavigateToCoursePage() {
-    navigate('/course')
+    navigate("/course");
   }
 
   function NavigateToNewCoursePage() {
-    navigate('/newCoursePage')
+    navigate("/newCoursePage");
   }
 
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const data = await getCourses()
-        setCourses(data)
+        const data = await getCourses();
+        setCourses(data);
       } catch (error) {
-        console.error('Erro ao buscar cursos:', error)
+        console.error("Erro ao buscar cursos:", error);
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
+    };
 
     if (authContext?.isAuthenticated) {
-      fetchCourses()
+      fetchCourses();
     }
-  }, [authContext?.isAuthenticated])
+  }, [authContext?.isAuthenticated]);
 
   if (!authContext?.isAuthenticated) {
-    return <div>Carregando...</div>
+    return <div>Carregando...</div>;
   }
 
-  const { user } = authContext
+  const { user } = authContext;
 
   const renderDashboardContent = () => {
-    switch (user.role) {
-      case 'manager': {
+    switch (user?.subscriptionPlan) {
+      case "premium": {
         return (
           <div className="dashboard-content">
             <OptionsComponent />
@@ -94,13 +94,15 @@ export function DashboardPage() {
               ))}
             </div>
           </div>
-        )
+        );
       }
-      case 'teacher': {
-        const teacherCourses = courses.filter((c) => c.teacher.id === user.id)
+      case "basic": {
+        const teacherCourses = courses.filter((c) => c.teacher.id === user.id);
         return (
           <div className="dashboard-content">
-            <h2>Bem-vindo, {user.name} (Professor)</h2>
+            <h2>
+              Bem-vindo, {user.name} (Plano: {user.subscriptionPlan})
+            </h2>
             <div className="stats">
               <div className="stat-card">
                 <h3>Meus Cursos</h3>
@@ -111,7 +113,7 @@ export function DashboardPage() {
                 <p>
                   {teacherCourses.reduce(
                     (acc, c) => acc + c.students.length,
-                    0
+                    0,
                   )}
                 </p>
               </div>
@@ -123,48 +125,22 @@ export function DashboardPage() {
                   <h4>{course.name}</h4>
                   <p>Instrumento: {course.instrument}</p>
                   <p>Preço: R$ {course.price}</p>
-                  <p>Alunos: {course.students.map((s) => s.name).join(', ')}</p>
+                  <p>Alunos: {course.students.map((s) => s.name).join(", ")}</p>
                 </div>
               ))}
             </div>
           </div>
-        )
+        );
       }
-      case 'student': {
-        const studentCourses = courses.filter((c) =>
-          c.students.some((s) => s.id === user.id)
-        )
-        return (
-          <div className="dashboard-content">
-            <h2>Bem-vindo, {user.name} (Aluno)</h2>
-            <div className="stats">
-              <div className="stat-card">
-                <h3>Meus Cursos</h3>
-                <p>{studentCourses.length}</p>
-              </div>
-            </div>
-            <div className="courses-list">
-              <h3>Meus Cursos</h3>
-              {studentCourses.map((course) => (
-                <div key={course.id} className="course-item">
-                  <h4>{course.name}</h4>
-                  <p>Professor: {course.teacher.name}</p>
-                  <p>Instrumento: {course.instrument}</p>
-                  <p>Preço: R$ {course.price}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )
-      }
+
       default:
-        return <div>Role não reconhecida</div>
+        return <div>Plano não reconhecida</div>;
     }
-  }
+  };
 
   const handleLogout = () => {
-    authContext.logout()
-  }
+    authContext.logout();
+  };
 
   return (
     <div className="dashboard">
@@ -175,5 +151,5 @@ export function DashboardPage() {
       </div>
       {loading ? <div>Carregando...</div> : renderDashboardContent()}
     </div>
-  )
+  );
 }

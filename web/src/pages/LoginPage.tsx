@@ -1,79 +1,78 @@
-import { useState, useContext } from 'react'
-import type { FormEvent } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
-import '../styles/loginPage.css'
-import { createSession, createUser, setAuthToken } from '../services/logIn'
-import { AuthContext } from '../context/AuthContext'
+import { useState, useContext } from "react";
+import type { FormEvent } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import "../styles/loginPage.css";
+import { createSession, createUser, setAuthToken } from "../services/logIn";
+import { AuthContext } from "../context/AuthContext";
 
 interface LoginPageProps {
-  defaultPage?: 'login' | 'register'
+  defaultPage?: "login" | "register";
 }
 
 type LoginPageState = {
-  defaultPage?: 'login' | 'register'
-  from: { pathname: string }
-}
+  defaultPage?: "login" | "register";
+  from: { pathname: string };
+};
 
-export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
-  const authContext = useContext(AuthContext)
-  const navigate = useNavigate()
-  const location = useLocation()
-  const state = location.state as LoginPageState | null
+export function LoginPage({ defaultPage = "register" }: LoginPageProps) {
+  const authContext = useContext(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const state = location.state as LoginPageState | null;
 
-  const from = state?.from?.pathname ?? '/dashboard'
-  const [authMode, setAuthMode] = useState<'login' | 'register'>(
-    state?.defaultPage ?? defaultPage
-  )
+  const [authMode, setAuthMode] = useState<"login" | "register">(
+    state?.defaultPage ?? defaultPage,
+  );
 
   if (!authContext) {
-    throw new Error('AuthContext não está disponível')
+    throw new Error("AuthContext não está disponível");
   }
 
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
-  const [rememberMe, setRememberMe] = useState(false)
-  const [showPassword, setShowPassword] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const isRegister = authMode === 'register'
+  const isRegister = authMode === "register";
 
   const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (isRegister) {
       if (password !== confirmPassword) {
-        alert('As senhas não conferem.')
-        return
+        alert("As senhas não conferem.");
+        return;
       }
 
       try {
-        setIsLoading(true)
-        await createUser({ name, email, password })
-        alert('Cadastro realizado com sucesso! Volte ao login para acessar.')
-        setAuthMode('login')
+        setIsLoading(true);
+        await createUser({ name, email, password });
+        alert("Cadastro realizado com sucesso! Volte ao login para acessar.");
+        setAuthMode("login");
       } catch {
-        alert('Falha no cadastro. Verifique os dados e tente novamente.')
+        alert("Falha no cadastro. Verifique os dados e tente novamente.");
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
 
-      return
+      return;
     }
 
     try {
-      setIsLoading(true)
-      const { user, token } = await createSession({ email, password })
-      setAuthToken(token)
-      authContext.login(user, token)
-      navigate(from, { replace: true })
+      setIsLoading(true);
+      const { user, token } = await createSession({ email, password });
+      setAuthToken(token);
+      authContext.login(user, token);
+      navigate("/explore", { replace: true });
     } catch {
-      alert('Falha no login. Verifique seu email e senha.')
+      alert("Falha no login. Verifique seu email e senha.");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
     <div className="login-container">
@@ -97,11 +96,11 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
         {/* Lado Direito - Formulário */}
         <div className="login-form-container">
           <div className="form-header">
-            <h2>{isRegister ? 'Criar conta' : 'Bem-vindo de volta'}</h2>
+            <h2>{isRegister ? "Criar conta" : "Bem-vindo de volta"}</h2>
             <p>
               {isRegister
-                ? 'Preencha os dados para criar sua conta'
-                : 'Entre na sua conta para continuar'}
+                ? "Preencha os dados para criar sua conta"
+                : "Entre na sua conta para continuar"}
             </p>
           </div>
 
@@ -136,7 +135,7 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
               <label htmlFor="password">Senha</label>
               <div className="password-input-wrapper">
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   id="password"
                   placeholder="••••••••"
                   value={password}
@@ -148,7 +147,7 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
                   className="toggle-password"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? '👁️' : '❌'}
+                  {showPassword ? "👁️" : "❌"}
                 </button>
               </div>
             </div>
@@ -158,7 +157,7 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
                 <label htmlFor="confirmPassword">Confirmar senha</label>
                 <div className="password-input-wrapper">
                   <input
-                    type={showPassword ? 'text' : 'password'}
+                    type={showPassword ? "text" : "password"}
                     id="confirmPassword"
                     placeholder="••••••••"
                     value={confirmPassword}
@@ -187,22 +186,22 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
 
             <button type="submit" className="login-button" disabled={isLoading}>
               {isLoading
-                ? 'Carregando...'
+                ? "Carregando..."
                 : isRegister
-                  ? 'Cadastrar'
-                  : 'Entrar'}
+                  ? "Cadastrar"
+                  : "Entrar"}
             </button>
           </form>
 
           <div className="divider">
-            <span>{isRegister ? 'Já tem conta?' : 'Não tem conta?'}</span>
+            <span>{isRegister ? "Já tem conta?" : "Não tem conta?"}</span>
           </div>
 
           <button
             className="register-button"
-            onClick={() => setAuthMode(isRegister ? 'login' : 'register')}
+            onClick={() => setAuthMode(isRegister ? "login" : "register")}
           >
-            {isRegister ? 'Voltar ao login' : 'Criar uma conta'}
+            {isRegister ? "Voltar ao login" : "Criar uma conta"}
           </button>
 
           <div className="login-footer">
@@ -211,5 +210,5 @@ export function LoginPage({ defaultPage = 'register' }: LoginPageProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }
