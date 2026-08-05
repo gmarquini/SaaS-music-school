@@ -1,0 +1,21 @@
+.basic-plan-panel,
+.premium-plan-panel {
+  & h1 {
+    margin: 10px 0 30px 0;
+  }
+}
+
+.basic-plan-panel {
+  padding: 10px;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.explorer-menu {
+  display: flex;
+  max-width: 50rem;
+  flex-wrap: wrap;
+  gap: 5px;
+}

@@ -66,7 +66,7 @@ export function LoginPage({ defaultPage = "register" }: LoginPageProps) {
       const { user, token } = await createSession({ email, password });
       setAuthToken(token);
       authContext.login(user, token);
-      navigate("/explore", { replace: true });
+      navigate("/explorer", { replace: true });
     } catch {
       alert("Falha no login. Verifique seu email e senha.");
     } finally {

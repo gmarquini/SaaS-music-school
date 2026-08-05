@@ -16,6 +16,7 @@
 [X] - Criar escola
 [ ] - Atualizar escola
 [ ] - Deletar escola
+[ ] - Listar escolas
 
 ### Membership
 
@@ -33,6 +34,8 @@
 - role
 - user User @relation(...)
 - school School @relation(...)
+
+[ ] - Podem haver escolas com o mesmo nome, mas não se forem criadas pelo mesmo usuário.
 
 [ ] - Plano Basic:
 

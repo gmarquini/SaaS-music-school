@@ -8,7 +8,8 @@ import { DashboardPage } from "../pages/DashboardPage";
 import { AuthContext } from "../context/AuthContext";
 import { CoursePage } from "../pages/CoursePage";
 import { NewCoursePage } from "../pages/NewCoursePage";
-import { ExplorePage } from "../pages/ExplorePage";
+import { ExplorerPage } from "../pages/ExplorerPage";
+import { FindSchoolPage } from "../pages/FindSchoolPage";
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const authContext = useContext(AuthContext);
@@ -25,6 +26,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HeaderComponent />}>
+        {/* Rotas públicas */}
         <Route index element={<Home />} />
         <Route path="login" element={<LoginPage defaultPage="login" />} />
 
@@ -39,7 +41,8 @@ export function AppRoutes() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="course" element={<CoursePage />} />
           <Route path="newCoursePage" element={<NewCoursePage />} />
-          <Route path="explore" element={<ExplorePage />} />
+          <Route path="explorer" element={<ExplorerPage />} />
+          <Route path="findschool" element={<FindSchoolPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

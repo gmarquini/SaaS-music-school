@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import z from "zod";
 import { AuthUserUseCase } from "@/use-cases/user-use-cases/auth-user-use-case";
-import { PrismaUserRepository } from "@/repositories/Prisma/prisma-repository";
+import { PrismaUserRepository } from "@/repositories/Prisma/prisma-user-repository";
 
 class SessionController {
   create = async (req: Request, res: Response) => {

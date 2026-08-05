@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { getCourses } from "../services/api";
 import type { Course } from "../services/api";
-import "../styles/dashboard.css";
+import "../styles/dashboardPage.css";
 import { OptionsComponent } from "../components/OptionsComponent";
 import { useNavigate } from "react-router-dom";
 

@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { z } from "zod";
 import { CreateUserUseCase } from "@/use-cases/user-use-cases/create-user-use-case";
 import { prisma } from "@/database/prisma";
-import { PrismaUserRepository } from "@/repositories/Prisma/prisma-repository";
+import { PrismaUserRepository } from "@/repositories/Prisma/prisma-user-repository";
 
 class UserController {
   private prismaUserRepository: PrismaUserRepository;

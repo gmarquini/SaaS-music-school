@@ -1,0 +1,16 @@
+.simple-button {
+  background-color: rgb(209, 209, 209);
+  width: 15rem;
+  height: 7rem;
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  font-size: medium;
+  font: inherit;
+
+  border-style: none;
+}

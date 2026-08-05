@@ -22,15 +22,28 @@ export function HeaderComponent() {
     }
   }
 
+  function navigateToExplorer() {
+    if (!authContext?.isAuthenticated) {
+      navigate("/login", { state: { defaultPage: "login" } });
+    } else {
+      navigate("/explorer");
+    }
+  }
+
   return (
     <div>
       <header className="main-header">
-        <div className="logo" onClick={navigateToHome}>
+        <div className="logo clickable" onClick={navigateToHome}>
           <img src={pianoIcon} alt="" className="icon" />
           <div className="logo-name">
-            Musical<br></br>Mente
+            Musical<br></br>Forest
           </div>
         </div>
+
+        <div className="clickable" onClick={navigateToExplorer}>
+          Explorar
+        </div>
+
         <div className="login-register-box">
           <img
             src={userIcon}
