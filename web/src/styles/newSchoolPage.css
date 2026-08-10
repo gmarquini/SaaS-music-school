@@ -1,0 +1,46 @@
+.newSchoolPage {
+  padding: 10px;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 2rem;
+
+  & h1 {
+    margin: 10px 0 30px 0;
+  }
+
+  & form {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  & label {
+    font-size: 1.2rem;
+  }
+
+  & input {
+    margin-bottom: 1rem;
+    width: 20rem;
+    height: 2rem;
+    padding: 5px;
+
+    border: 1px solid;
+    border-radius: 5px;
+  }
+
+  & .createButton {
+    height: 3rem;
+    width: 10rem;
+    background-color: var(--primary-dark);
+    font-size: medium;
+    color: white;
+    margin-left: auto;
+    margin-top: 3rem;
+  }
+
+  & .roomsContainer {
+    display: flex;
+    flex-direction: column;
+  }
+}

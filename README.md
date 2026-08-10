@@ -1,6 +1,6 @@
 # SaaS Escola de Música - API
 
-Este é o backend da aplicação SaaS para gestão de uma escola de música. O projeto permite o gerenciamento de usuários (professores, gestores e alunos), cursos e relacionamentos entre eles.
+Este é o backend da aplicação SaaS para gestão de uma escola de música. O projeto permite o gerenciamento de usuários (professores, gestores e alunos), cursos, escolas e relacionamentos entre eles.
 
 ## MVP
 
@@ -8,21 +8,35 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 
 #### Autenticação
 
-- Cadastro de usuários
-- Login
+[OK] Cadastro de usuários
+[OK] Login
 
-#### Cursos
+### Escolas
 
-- Criar curso
-- Listar cursos
-- Ver detalhes de um curso
-- Editar curso
-- Deletar curso
+[OK] Criar escola
+[ ] Listar escola (em desenvolvimento)
+[ ] Ver detalhes de um escola (em desenvolvimento)
+[ ] Editar escola (em desenvolvimento)
+[ ] Deletar escola (em desenvolvimento)
+
+#### Aulas
+
+[ ] Criar aula (em desenvolvimento)
+[ ] Listar aula (em desenvolvimento)
+[ ] Ver detalhes de uma aula (em desenvolvimento)
+[ ] Editar aula (em desenvolvimento)
+[ ] Deletar aula (em desenvolvimento)
 
 #### Relacionamentos
 
-- Adicionar aluno a um curso (em desenvolvimento)
-- Remover aluno de um curso (em desenvolvimento)
+[OK] Adicionar escola a uma gestor (em desenvolvimento)
+[ ] Remover escola de um gestor (em desenvolvimento)
+
+[ ] Adicionar professor a uma escola (em desenvolvimento)
+[ ] Remover professor de uma escola (em desenvolvimento)
+
+[ ] Adicionar aluno a uma escola (em desenvolvimento)
+[ ] Remover aluno de uma escola (em desenvolvimento)
 
 #### Regras de Permissão
 
@@ -31,6 +45,8 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 - Alunos podem ver cursos em que estão matriculados
 
 ## Tecnologias Utilizadas
+
+- Backend:
 
 - **Node.js** com **TypeScript**
 - **Express.js** para o servidor web

@@ -1,15 +1,15 @@
-import '../styles/homePage.css'
-import sheetImg from '../assets/sheet-img.jpg'
-import pianoImg from '../assets/piano-img.jpg'
-import violinImg from '../assets/violin-img.jpg'
-import { PlansComponent } from '../components/PlansComponent'
-import { useNavigate } from 'react-router-dom'
+import "../styles/homePage.css";
+import sheetImg from "../assets/sheet-img.jpg";
+import pianoImg from "../assets/piano-img.jpg";
+import violinImg from "../assets/violin-img.jpg";
+import { PlansComponent } from "../components/PlansComponent";
+import { useNavigate } from "react-router-dom";
 
 export function Home() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   function navigateToLogin() {
-    navigate('/login', { state: { defaultPage: 'register' } })
+    navigate("/login", { state: { defaultPage: "register" } });
   }
 
   return (
@@ -42,5 +42,5 @@ export function Home() {
         </div>
       </div>
     </div>
-  )
+  );
 }

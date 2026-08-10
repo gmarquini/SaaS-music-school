@@ -13,7 +13,11 @@ export function ExplorerPage() {
   const navigate = useNavigate();
 
   function toFindSchool() {
-    navigate("/findschool");
+    navigate("/findSchool");
+  }
+
+  function toNewSchool() {
+    navigate("/newSchool");
   }
 
   if (user?.subscriptionPlan === "basic") {
@@ -22,11 +26,10 @@ export function ExplorerPage() {
         <div className="basic-plan-panel">
           <div className="explorer-menu">
             <h1>Olá {user?.name}, você está no plano basic.</h1>
+
             <SimpleButton onClick={toFindSchool}>
               Encontre escolas de música
             </SimpleButton>
-            <div>Chat</div>
-            <div>Materiais</div>
           </div>
           <PlansComponent />
         </div>
@@ -37,6 +40,8 @@ export function ExplorerPage() {
     return (
       <div className="premium-plan-panel">
         <h1>Olá {user?.name}, você está no plano Premium.</h1>
+
+        <SimpleButton onClick={toNewSchool}>Adicionar escola</SimpleButton>
       </div>
     );
   }

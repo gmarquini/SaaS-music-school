@@ -1,3 +1,4 @@
+import axios from "axios";
 import { api } from "./api";
 
 type SessionData = {
@@ -20,6 +21,10 @@ type SessionResponse = {
   };
 };
 
+type ErrorResponse = {
+  message: string;
+};
+
 export async function createSession(
   data: SessionData,
 ): Promise<SessionResponse> {
@@ -27,8 +32,12 @@ export async function createSession(
     const response = await api.post<SessionResponse>("session", data);
     console.log("Success: ", response.data);
     return response.data;
-  } catch (error: any) {
-    console.log(error.response?.data?.message || "Erro no login");
+  } catch (error: unknown) {
+    if (axios.isAxiosError<ErrorResponse>(error)) {
+      console.log(error.response?.data?.message ?? "Login error");
+    } else {
+      console.log("Error inesperado no login");
+    }
     throw error;
   }
 }
@@ -46,8 +55,12 @@ export async function createUser(data: RegisterData) {
     const response = await api.post("user", data);
     console.log("Usuário criado:", response.data);
     return response.data;
-  } catch (error: any) {
-    console.log(error.response?.data?.message || "Erro no cadastro");
+  } catch (error: unknown) {
+    if (axios.isAxiosError<ErrorResponse>(error)) {
+      console.log(error.response?.data?.message ?? "SignIn error");
+    } else {
+      console.log("Error inesperado ao criar usuário");
+    }
     throw error;
   }
 }

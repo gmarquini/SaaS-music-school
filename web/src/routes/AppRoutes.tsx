@@ -10,6 +10,7 @@ import { CoursePage } from "../pages/CoursePage";
 import { NewCoursePage } from "../pages/NewCoursePage";
 import { ExplorerPage } from "../pages/ExplorerPage";
 import { FindSchoolPage } from "../pages/FindSchoolPage";
+import { NewSchoolPage } from "../pages/newSchoolPage";
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const authContext = useContext(AuthContext);
@@ -42,7 +43,8 @@ export function AppRoutes() {
           <Route path="course" element={<CoursePage />} />
           <Route path="newCoursePage" element={<NewCoursePage />} />
           <Route path="explorer" element={<ExplorerPage />} />
-          <Route path="findschool" element={<FindSchoolPage />} />
+          <Route path="findSchool" element={<FindSchoolPage />} />
+          <Route path="newSchool" element={<NewSchoolPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
