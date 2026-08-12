@@ -106,77 +106,129 @@ Antes de começar, certifique-se de ter instalado:
 
 ## Estrutura do Projeto
 
-```
+```text
 .
 ├── api/
 │   ├── prisma/
-│   │   ├── schema.prisma          # Esquema do banco de dados
-│   │   └── migrations/            # Migrações do banco
+│   │   ├── schema.prisma                  # Schema do banco de dados Prisma
+│   │   ├── migrations/                   # Migrações do banco
+│   │   └── migration_lock.toml
 │   ├── src/
-│   │   ├── app.ts                 # Configuração do Express
-│   │   ├── server.ts              # Inicialização do servidor
-│   │   ├── controllers/           # Controladores da API
-│   │   │   ├── coursesController.ts
+│   │   ├── app.ts                        # Configuração da aplicação Express
+│   │   ├── server.ts                     # Inicialização do servidor
+│   │   ├── controllers/                  # Controladores da API
+│   │   │   ├── authenticatorController.ts
+│   │   │   ├── lessonsController.ts
+│   │   │   ├── schoolController.ts
 │   │   │   ├── sessionsController.ts
-│   │   │   └── userController.ts
+│   │   │   ├── sessionsController.spec.ts
+│   │   │   ├── userController.ts
+│   │   │   └── userController.spec.ts
 │   │   ├── database/
-│   │   │   └── prisma.ts          # Cliente Prisma
-│   │   ├── middlewares/           # Middlewares
+│   │   │   └── prisma.ts                 # Cliente Prisma
+│   │   ├── entities/                     # Entidades do domínio
+│   │   │   ├── Lesson.ts
+│   │   │   ├── Membership.ts
+│   │   │   ├── School.ts
+│   │   │   └── User.ts
+│   │   ├── mappers/                      # Mappers de conversão de dados
+│   │   │   ├── school-mapper.ts
+│   │   │   └── user-mapper.ts
+│   │   ├── middlewares/
 │   │   │   ├── authMiddleware.ts
 │   │   │   └── errorHandling.ts
-│   │   ├── routes/                # Definição das rotas
-│   │   │   ├── coursesRoutes.ts
+│   │   ├── repositories/                 # Camada de persistência
+│   │   │   ├── Prisma/
+│   │   │   ├── in-memory-repository/
+│   │   │   ├── school-repository.ts
+│   │   │   └── user-repository.ts
+│   │   ├── routes/                       # Definição das rotas da API
+│   │   │   ├── authenticatorRoute.ts
+│   │   │   ├── index.ts
+│   │   │   ├── lessonsRoutes.ts
+│   │   │   ├── schoolRoutes.ts
 │   │   │   ├── sessionRoutes.ts
-│   │   │   ├── userRoutes.ts
-│   │   │   └── index.ts
-│   │   ├── types/                 # Tipos TypeScript
+│   │   │   └── userRoutes.ts
+│   │   ├── types/                        # Tipos e DTOs TypeScript
+│   │   │   ├── AuthUserDTO.ts
+│   │   │   ├── CreateSchoolDTO.ts
+│   │   │   ├── UpdateUserDTO.ts
 │   │   │   └── express.ts
-│   │   └── utils/                 # Utilitários
-│   │       └── AppError.ts
+│   │   ├── use-cases/                   # Casos de uso da aplicação
+│   │   │   ├── schoole-use-cases/
+│   │   │   └── user-use-cases/
+│   │   ├── utils/
+│   │   │   └── AppError.ts
+│   │   └── tests/                       # (quando necessário, arquivos de teste extras)
 │   ├── package.json
 │   ├── tsconfig.json
-│   └── README.md
+│   ├── vitest.config.ts
+│   ├── Dockerfile
+│   ├── client.http
+│   ├── README.md
+│   └── test.js
 ├── web/
 │   ├── public/
 │   ├── src/
+│   │   ├── App.css
 │   │   ├── App.tsx
+│   │   ├── index.css
 │   │   ├── main.tsx
+│   │   ├── assets/
 │   │   ├── components/
+│   │   │   ├── HeaderComponent.tsx
+│   │   │   ├── OptionsComponent.tsx
+│   │   │   ├── PlansComponent.tsx
+│   │   │   └── SimpleButton.tsx
+│   │   ├── context/
+│   │   │   ├── AuthContext.ts
+│   │   │   ├── AuthProvider.tsx
+│   │   │   └── RequireAuth.tsx
 │   │   ├── pages/
 │   │   ├── routes/
 │   │   ├── services/
 │   │   └── styles/
 │   ├── package.json
-│   ├── tsconfig.app.json
-│   ├── tsconfig.json
-│   ├── tsconfig.node.json
 │   ├── vite.config.ts
-│   └── eslint.config.js
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── tsconfig.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.node.json
+│   └── README.md
 ├── docker-compose.yml
 ├── package.json
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── .env.example (se existir localmente)
 ```
 
 ## API Endpoints
 
 ### Autenticação
 
-- `POST /sessions` - Login
-- `POST /users` - Cadastro de usuário
+- `POST /session` - Realiza login e retorna token de autenticação
+- `GET /me` - Rota para verificação de atualização de token. Retorna os dados do usuário autenticado
 
 ### Usuários
 
-- `GET /users` - Listar usuários (depende de permissões)
-- `GET /users/:id` - Detalhes de um usuário
+- `POST /user` - Cadastro de usuário
 
-### Cursos
+### Escolas
 
-- `POST /courses` - Criar curso (apenas gestores)
-- `GET /courses` - Listar cursos
-- `GET /courses/:id` - Detalhes de um curso
-- `PUT /courses/:id` - Editar curso
-- `DELETE /courses/:id` - Deletar curso
+- `POST /school` - Cria uma escola vinculada ao usuário autenticado
+
+### Cursos / Aulas
+
+- `POST /course` - Cria um curso/aula
+- `GET /course` - Lista cursos/aulas
+- `GET /course/:id` - Detalhes de um curso/aula
+- `PATCH /course/:id` - Atualiza um curso/aula
+- `DELETE /course/:id` - Remove um curso/aula
+- `POST /course/:courseId/:studentId` - Adiciona um aluno a um curso/aula
+- `DELETE /course/:courseId/:studentId` - Remove um aluno de um curso/aula
+
+> Observação: as rotas de `/me`, `/school` e `/course` exigem autenticação via middleware.
 
 ## Licença
 
