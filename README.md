@@ -29,7 +29,7 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 
 #### Relacionamentos
 
-- [x] Adicionar escola a uma gestor (em desenvolvimento)
+- [x] Adicionar escola a uma gestor
 - [ ] Remover escola de um gestor (em desenvolvimento)
 
 - [ ] Adicionar professor a uma escola (em desenvolvimento)
