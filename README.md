@@ -8,35 +8,35 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 
 #### Autenticação
 
-[OK] Cadastro de usuários
-[OK] Login
+- [OK] Cadastro de usuários
+- [OK] Login
 
 ### Escolas
 
-[OK] Criar escola
-[ ] Listar escola (em desenvolvimento)
-[ ] Ver detalhes de um escola (em desenvolvimento)
-[ ] Editar escola (em desenvolvimento)
-[ ] Deletar escola (em desenvolvimento)
+- [OK] Criar escola
+- [ ] Listar escola (em desenvolvimento)
+- [ ] Ver detalhes de um escola (em desenvolvimento)
+- [ ] Editar escola (em desenvolvimento)
+- [ ] Deletar escola (em desenvolvimento)
 
 #### Aulas
 
-[ ] Criar aula (em desenvolvimento)
-[ ] Listar aula (em desenvolvimento)
-[ ] Ver detalhes de uma aula (em desenvolvimento)
-[ ] Editar aula (em desenvolvimento)
-[ ] Deletar aula (em desenvolvimento)
+- [ ] Criar aula (em desenvolvimento)
+- [ ] Listar aula (em desenvolvimento)
+- [ ] Ver detalhes de uma aula (em desenvolvimento)
+- [ ] Editar aula (em desenvolvimento)
+- [ ] Deletar aula (em desenvolvimento)
 
 #### Relacionamentos
 
-[OK] Adicionar escola a uma gestor (em desenvolvimento)
-[ ] Remover escola de um gestor (em desenvolvimento)
+- [OK] Adicionar escola a uma gestor (em desenvolvimento)
+- [ ] Remover escola de um gestor (em desenvolvimento)
 
-[ ] Adicionar professor a uma escola (em desenvolvimento)
-[ ] Remover professor de uma escola (em desenvolvimento)
+- [ ] Adicionar professor a uma escola (em desenvolvimento)
+- [ ] Remover professor de uma escola (em desenvolvimento)
 
-[ ] Adicionar aluno a uma escola (em desenvolvimento)
-[ ] Remover aluno de uma escola (em desenvolvimento)
+- [ ] Adicionar aluno a uma escola (em desenvolvimento)
+- [ ] Remover aluno de uma escola (em desenvolvimento)
 
 #### Regras de Permissão
 
