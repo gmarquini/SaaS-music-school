@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3333
-@authToken = {{authenticate.response.body.access_token}}
+@authToken = {{authenticate.response.body.token}}
 
 # @name create_account
 POST {{baseUrl}}/user
@@ -24,19 +24,19 @@ Content-Type: application/json
 
 ###
 
-# @name list users
-GET {{baseUrl}}/user
+# @name list-users
+POST {{baseUrl}}/school
 Content-Type: application/json
 Authorization: Bearer {{authToken}}
 
 {
-  "title": "Nova pergunta 2",
-  "content": "Teste"
+  "name": "Nova escola",
+  "rooms": ["Sala 1"]
 }
 
 ###
 
-# @name fetch_recent_students
-GET {{baseUrl}}/user?page=1
+# @name is_token_still_valid
+GET {{baseUrl}}/me
 Content-Type: application/json
 Authorization: Bearer {{authToken}}

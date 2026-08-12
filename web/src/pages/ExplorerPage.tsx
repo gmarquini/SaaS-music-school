@@ -1,6 +1,6 @@
 // O explorer é uma recepção após o login.
 
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { PlansComponent } from "../components/PlansComponent";
 import { useNavigate } from "react-router-dom";
@@ -23,6 +23,7 @@ export function ExplorerPage() {
   if (user?.subscriptionPlan === "basic") {
     return (
       <div>
+        console.log("Explorer renderizou");
         <div className="basic-plan-panel">
           <div className="explorer-menu">
             <h1>Olá {user?.name}, você está no plano basic.</h1>
@@ -44,5 +45,7 @@ export function ExplorerPage() {
         <SimpleButton onClick={toNewSchool}>Adicionar escola</SimpleButton>
       </div>
     );
+  } else {
+    return <div>Problema com o user</div>;
   }
 }

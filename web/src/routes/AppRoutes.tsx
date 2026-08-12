@@ -1,27 +1,15 @@
-import { Routes, Route, Navigate, useLocation, Outlet } from "react-router-dom";
-import { useContext, type ReactNode } from "react";
+import { Routes, Route, Outlet } from "react-router-dom";
 import { Home } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { HeaderComponent } from "../components/HeaderComponent";
 import { LoginPage } from "../pages/LoginPage";
 import { DashboardPage } from "../pages/DashboardPage";
-import { AuthContext } from "../context/AuthContext";
 import { CoursePage } from "../pages/CoursePage";
 import { NewCoursePage } from "../pages/NewCoursePage";
 import { ExplorerPage } from "../pages/ExplorerPage";
 import { FindSchoolPage } from "../pages/FindSchoolPage";
 import { NewSchoolPage } from "../pages/newSchoolPage";
-
-function RequireAuth({ children }: { children: ReactNode }) {
-  const authContext = useContext(AuthContext);
-  const location = useLocation();
-
-  if (!authContext?.isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  return <>{children}</>;
-}
+import { RequireAuth } from "../context/RequireAuth";
 
 export function AppRoutes() {
   return (

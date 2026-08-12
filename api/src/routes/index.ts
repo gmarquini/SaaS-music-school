@@ -4,10 +4,13 @@ import { sessionRoutes } from "./sessionRoutes";
 import { lessonsRoutes } from "./lessonsRoutes";
 import { schoolRoutes } from "./schoolRoutes";
 
+import { authenticatorRoute } from "./authenticatorRoute";
+
 import { authMiddleware } from "@/middlewares/authMiddleware";
 
 const routes = Router();
 
+routes.use("/me", authMiddleware, authenticatorRoute);
 routes.use("/user", userRoutes);
 routes.use("/session", sessionRoutes);
 routes.use("/course", authMiddleware, lessonsRoutes);
