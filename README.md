@@ -8,12 +8,12 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 
 #### Autenticação
 
-- [OK] Cadastro de usuários
-- [OK] Login
+- [x] Cadastro de usuários
+- [x] Login
 
 ### Escolas
 
-- [OK] Criar escola
+- [x] Criar escola
 - [ ] Listar escola (em desenvolvimento)
 - [ ] Ver detalhes de um escola (em desenvolvimento)
 - [ ] Editar escola (em desenvolvimento)
@@ -29,7 +29,7 @@ Este é o backend da aplicação SaaS para gestão de uma escola de música. O p
 
 #### Relacionamentos
 
-- [OK] Adicionar escola a uma gestor (em desenvolvimento)
+- [x] Adicionar escola a uma gestor (em desenvolvimento)
 - [ ] Remover escola de um gestor (em desenvolvimento)
 
 - [ ] Adicionar professor a uma escola (em desenvolvimento)
