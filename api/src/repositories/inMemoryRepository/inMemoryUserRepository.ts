@@ -1,5 +1,5 @@
 import { User } from "./../../entities/User";
-import { UserRepository } from "../user-repository";
+import { UserRepository } from "../userRepository";
 import { UpdateUserDTO } from "@/types/UpdateUserDTO";
 import { AppError } from "@/utils/AppError";
 

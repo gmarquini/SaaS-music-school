@@ -1,4 +1,5 @@
 import { School } from "@/entities/School";
+import { UpdateSchoolDTO } from "@/useCases/schoolUseCases/UpdateSchoolUseCase";
 
 export abstract class SchoolRepository {
   abstract create(school: School, userId: string): Promise<School>;
@@ -7,5 +8,9 @@ export abstract class SchoolRepository {
     name: string,
     userId: string,
   ): Promise<School | null>;
-  abstract update(id: string, data: Partial<School>): Promise<School | null>;
+  abstract update(
+    schoolId: string,
+    userId: string,
+    { name, rooms }: UpdateSchoolDTO,
+  ): Promise<School | null>;
 }

@@ -3,7 +3,7 @@ import { SessionController } from "./sessionsController";
 
 const executeMock = vi.fn();
 
-vi.mock("@/use-cases/user-use-cases/auth-user-use-case", () => ({
+vi.mock("@/useCases/userUseCases/AuthUserUseCase", () => ({
   AuthUserUseCase: class {
     execute = executeMock;
   },

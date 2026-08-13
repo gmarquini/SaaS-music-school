@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { hash } from "bcrypt";
-import { AuthUserUseCase } from "./auth-user-use-case";
-import { InMemoryUserRepository } from "@/repositories/in-memory-repository/in-memory-user-repository";
+import { AuthUserUseCase } from "./AuthUserUseCase";
+import { InMemoryUserRepository } from "@/repositories/inMemoryRepository/inMemoryUserRepository";
 import { User } from "@/entities/User";
 import { AppError } from "@/utils/AppError";
 

@@ -1,7 +1,7 @@
 import { User } from "@/entities/User";
-import { UserRepository } from "../user-repository";
+import { UserRepository } from "../userRepository";
 import { prisma } from "@/database/prisma";
-import { PrismaUserMapper } from "@/mappers/user-mapper";
+import { PrismaUserMapper } from "@/mappers/userMapper";
 import { UpdateUserDTO } from "@/types/UpdateUserDTO";
 
 export class PrismaUserRepository implements UserRepository {

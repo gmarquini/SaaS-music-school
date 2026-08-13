@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { UserRepository } from "@/repositories/user-repository";
+import { UserRepository } from "@/repositories/userRepository";
 import { AppError } from "@/utils/AppError";
 
 export class Authenticator {

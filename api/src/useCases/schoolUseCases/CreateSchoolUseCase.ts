@@ -1,6 +1,6 @@
 import { AppError } from "@/utils/AppError";
 import { School } from "@/entities/School";
-import { SchoolRepository } from "@/repositories/school-repository";
+import { SchoolRepository } from "@/repositories/schoolRepository";
 
 export class CreateSchoolUseCase {
   private schoolRepository: SchoolRepository;

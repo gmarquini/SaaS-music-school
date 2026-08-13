@@ -1,7 +1,7 @@
-import { PrismaSchoolRepository } from "./../repositories/Prisma/prisma-school-repository";
+import { CreateSchoolUseCase } from "@/useCases/schoolUseCases/CreateSchoolUseCase";
+import { PrismaSchoolRepository } from "./../repositories/Prisma/prismaSchoolRepository";
 import { Request, Response } from "express";
 import { z } from "zod";
-import { CreateSchoolUseCase } from "@/use-cases/schoole-use-cases/create-school-use-case";
 
 class SchoolController {
   private prismaSchoolRepository: PrismaSchoolRepository;

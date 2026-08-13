@@ -1,5 +1,5 @@
 import { School } from "@/entities/School";
-import { SchoolRepository } from "../school-repository";
+import { SchoolRepository } from "../schoolRepository";
 
 type Membership = {
   userId: string;

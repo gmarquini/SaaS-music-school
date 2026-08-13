@@ -1,7 +1,7 @@
 import { AppError } from "@/utils/AppError";
 import { hash } from "bcrypt";
 import { User } from "@/entities/User";
-import { UserRepository } from "@/repositories/user-repository";
+import { UserRepository } from "@/repositories/userRepository";
 
 export class CreateUserUseCase {
   private userRepository: UserRepository;

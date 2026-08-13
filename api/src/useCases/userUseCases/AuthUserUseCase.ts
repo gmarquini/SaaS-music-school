@@ -1,8 +1,8 @@
-import { UserRepository } from "@/repositories/user-repository";
 import { AppError } from "@/utils/AppError";
 import { compare } from "bcrypt";
 import { sign } from "jsonwebtoken";
 import { AuthUserDTO } from "@/types/AuthUserDTO";
+import { UserRepository } from "@/repositories/userRepository";
 
 export class AuthUserUseCase {
   private userRepository: UserRepository;

@@ -1,6 +1,7 @@
-import { PrismaSchoolMapper } from "./../../mappers/school-mapper";
+import { PrismaSchoolMapper } from "@/mappers/schoolMapper";
+import { UpdateSchoolDTO } from "@/useCases/schoolUseCases/UpdateSchoolUseCase";
 import { School } from "@/entities/School";
-import { SchoolRepository } from "../school-repository";
+import { SchoolRepository } from "../schoolRepository";
 import { prisma } from "@/database/prisma";
 
 export class PrismaSchoolRepository implements SchoolRepository {
@@ -56,7 +57,37 @@ export class PrismaSchoolRepository implements SchoolRepository {
 
     return PrismaSchoolMapper.toDomain(school);
   }
-  update(id: string, data: Partial<School>): Promise<School | null> {
-    throw new Error("Method not implemented.");
+  async update(
+    userId: string,
+    schoolId: string,
+    data: UpdateSchoolDTO,
+  ): Promise<School | null> {
+    const school = await prisma.school.findFirst({
+      where: {
+        id: schoolId,
+        memberships: {
+          some: {
+            userId,
+            role: "manager",
+          },
+        },
+      },
+    });
+
+    if (!school) {
+      return null;
+    }
+
+    const updatedSchool = await prisma.school.update({
+      where: {
+        id: school.id,
+      },
+      data: {
+        name: data.name,
+        rooms: data.rooms,
+      },
+    });
+
+    return PrismaSchoolMapper.toDomain(updatedSchool);
   }
 }

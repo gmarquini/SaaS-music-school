@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authMiddleware } from "@/middlewares/authMiddleware";
 import { Authenticator } from "@/controllers/authenticatorController";
-import { PrismaUserRepository } from "@/repositories/Prisma/prisma-user-repository";
+import { PrismaUserRepository } from "@/repositories/Prisma/prismaUserRepository";
 
 const authenticatorRoute = Router();
 

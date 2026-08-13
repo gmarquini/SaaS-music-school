@@ -3,7 +3,7 @@ import { UserController } from "./userController";
 
 const executeMock = vi.fn();
 
-vi.mock("@/use-cases/user-use-cases/create-user-use-case", () => ({
+vi.mock("@/useCases/userUseCases/CreateUserUseCase", () => ({
   CreateUserUseCase: class {
     execute = executeMock;
   },

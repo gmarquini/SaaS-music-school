@@ -80,7 +80,7 @@ Antes de começar, certifique-se de ter instalado:
    Crie um arquivo `.env` na pasta `api` com o seguinte conteúdo:
 
    ```bash
-   DATABASE_URL=postgres://postgres:postgres@db:5432/music_school
+   DATABASE_URL="postgresql://postgres:postgres@localhost:5432/music_school"
    JWT_SECRET=supersecret
    ```
 
@@ -236,4 +236,4 @@ Este projeto está sob a licença ISC.
 
 ## Autor
 
-Gabriel Marquini
+Gabriel V. Marquini

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { CreateSchoolUseCase } from "./create-school-use-case";
-import { InMemorySchoolRepository } from "@/repositories/in-memory-repository/in-memory-school-repository";
+import { CreateSchoolUseCase } from "./CreateSchoolUseCase";
+import { InMemorySchoolRepository } from "@/repositories/inMemoryRepository/inMemorySchoolRepository";
 import { AppError } from "@/utils/AppError";
 
 describe("CreateSchoolUseCase", () => {
