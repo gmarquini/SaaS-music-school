@@ -95,13 +95,20 @@ Antes de começar, certifique-se de ter instalado:
    npm install
    ```
 
-4. Inicie o projeto completo pela raíz:
+4. Crie as tabelas
+
+   ```bash
+   cd api
+   npx prisma migrate dev
+   ```
+
+5. Inicie o projeto completo pela raíz:
 
    ```bash
    npm run dev
    ```
 
-5. A API estará disponível em:
+6. A API estará disponível em:
    http://localhost:3333
 
 ## Estrutura do Projeto
