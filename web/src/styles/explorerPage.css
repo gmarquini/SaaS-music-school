@@ -6,13 +6,15 @@
   align-items: center;
   gap: 2rem;
 
-  & h1 {
+  & header {
     margin: 10px 0 30px 0;
   }
 }
 
 .explorer-menu {
   display: flex;
+  flex-direction: column;
+
   max-width: 50rem;
   flex-wrap: wrap;
   gap: 5px;

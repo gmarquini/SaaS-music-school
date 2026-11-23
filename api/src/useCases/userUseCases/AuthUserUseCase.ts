@@ -25,14 +25,14 @@ export class AuthUserUseCase {
     }
 
     if (!process.env.JWT_SECRET) {
-      throw new AppError("Authentication error");
+      throw new AppError("Internal authentication error", 500);
     }
 
     const secret = process.env.JWT_SECRET;
 
     const token = sign({}, secret, {
       subject: user.id,
-      expiresIn: "1d",
+      expiresIn: "30d",
     });
 
     return { token, user: user.toJSON() };

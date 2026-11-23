@@ -23,10 +23,12 @@ export function ExplorerPage() {
   if (user?.subscriptionPlan === "basic") {
     return (
       <div>
-        console.log("Explorer renderizou");
         <div className="basic-plan-panel">
           <div className="explorer-menu">
-            <h1>Olá {user?.name}, você está no plano basic.</h1>
+            <header>
+              <h2>Olá, {user?.name}</h2>
+              <p>você está no plano básico.</p>
+            </header>
 
             <SimpleButton onClick={toFindSchool}>
               Encontre escolas de música

@@ -5,6 +5,7 @@ import "../styles/header.css";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { useContext } from "react";
+import avatar from "../assets/avatar photo.jpg";
 
 export function HeaderComponent() {
   const navigate = useNavigate();
@@ -46,7 +47,7 @@ export function HeaderComponent() {
 
         <div className="login-register-box">
           <img
-            src={userIcon}
+            src={authContext?.isAuthenticated ? avatar : userIcon} // TODO: Usar a foto do usuário (Não implementado no Backend ainda)
             alt="ícone de usuário"
             className="icon user-icon"
             onClick={navigateToDashboard}

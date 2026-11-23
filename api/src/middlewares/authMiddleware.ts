@@ -1,7 +1,6 @@
 import { AppError } from "@/utils/AppError";
 import { Request, Response, NextFunction } from "express";
 import { verify } from "jsonwebtoken";
-import { appendFile } from "node:fs";
 
 interface TokenPayload {
   sub: string;

@@ -31,8 +31,5 @@
 
 .icon {
   width: 3rem;
-}
-
-.user-icon {
-  filter: invert(100%);
+  border-radius: 50%;
 }
