@@ -5,7 +5,7 @@ import "../styles/header.css";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { useContext } from "react";
-import avatar from "../assets/avatar photo.jpg";
+import avatar from "../assets/avatar-photo.jpg";
 
 export function HeaderComponent() {
   const navigate = useNavigate();

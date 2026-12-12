@@ -33,3 +33,12 @@
   width: 3rem;
   border-radius: 50%;
 }
+
+.login-register-box {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.login-register-box:hover {
+  transform: scale(1.1);
+}

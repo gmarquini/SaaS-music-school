@@ -87,7 +87,7 @@ export function LoginPage({ defaultPage = "register" }: LoginPageProps) {
             <p>No seu controle</p>
             <div className="brand-decorative">
               <div className="deco-line"></div>
-              <span>Música para a vida.</span>
+              <span>♫</span>
               <div className="deco-line"></div>
             </div>
           </div>

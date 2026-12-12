@@ -1,0 +1,28 @@
+.side-menu {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+}
+
+.side-menu main {
+  justify-self: center;
+  width: 90%;
+  max-width: 1200px;
+}
+
+.side-menu aside ul {
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.side-menu aside li {
+  padding: 1rem;
+  background-color: #e0e0e0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: ease 200ms;
+}
+
+.side-menu aside li:hover {
+  background-color: #c7c7c7;
+}

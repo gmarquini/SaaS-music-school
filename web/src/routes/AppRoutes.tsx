@@ -10,6 +10,7 @@ import { ExplorerPage } from "../pages/ExplorerPage";
 import { FindSchoolPage } from "../pages/FindSchoolPage";
 import { NewSchoolPage } from "../pages/newSchoolPage";
 import { RequireAuth } from "../context/RequireAuth";
+import { SideMenu } from "../components/SideMenu";
 
 export function AppRoutes() {
   return (
@@ -27,12 +28,14 @@ export function AppRoutes() {
             </RequireAuth>
           }
         >
-          <Route path="dashboard" element={<DashboardPage />} />
-          <Route path="course" element={<CoursePage />} />
-          <Route path="newCoursePage" element={<NewCoursePage />} />
-          <Route path="explorer" element={<ExplorerPage />} />
-          <Route path="findSchool" element={<FindSchoolPage />} />
-          <Route path="newSchool" element={<NewSchoolPage />} />
+          <Route element={<SideMenu />}>
+            <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="course" element={<CoursePage />} />
+            <Route path="newCoursePage" element={<NewCoursePage />} />
+            <Route path="explorer" element={<ExplorerPage />} />
+            <Route path="findSchool" element={<FindSchoolPage />} />
+            <Route path="newSchool" element={<NewSchoolPage />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
